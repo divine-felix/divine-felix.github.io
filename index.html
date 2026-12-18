@@ -11,10 +11,104 @@
 @media(max-width:700px){.screen{width:84vw}.shot strong{font-size:9vw}.rail{font-size:12px}nav{gap:11px;padding:8px 12px}nav a:first-child{font-size:18px}#skills{padding-block:18vw}}
 @media(prefers-reduced-motion:reduce){#show,.cinema{height:auto}.rail,.shot{position:relative;inset:auto;padding:25px}.phone{display:none!important}.cinema{position:static}}
 </style>
-<header id=home><nav><a href="#home"><b>✳</b> Devlix</a><a href="#show">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class=button href="Divine-Felix-CV-v2.pdf" download>CV ↓</a></nav>
+<header id=home><nav><a href="#home"><b>✳</b> Devlix</a><a href="#show">Work</a><a href="#figma">Figma</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class=button href="Divine-Felix-CV-v3.pdf" download>CV ↓</a></nav>
 <img id=portrait src=studio.png alt="Divine Felix"><h1>Divine Felix</h1><div class=base><span>Web & mobile app developer</span><a href="#show">Scroll to enter ↓</a><span>Available for freelance work</span></div></header>
 <div id="show"><div class="cinema"><div class="rail">Showcase reel <span id="count"></span><a href="#index">All sites ↓</a></div><a class="shot" href="https://divine-felix.github.io/solaform/"><div class="screen"><video playsinline muted loop preload="none" poster="solaform.jpg" src="solaform.mp4"></video><video class="phone" muted loop playsinline preload=none src="mobile.mp4"></video></div><strong>Shape the light.</strong><span>Solaform ↗</span></a><a class="shot" href="https://divine-felix.github.io/bramble-bay/"><div class="screen"><video playsinline muted loop preload="none" poster="bramble-bay.jpg" src="bramble-bay.mp4"></video></div><strong>Choose the ending.</strong><span>Bramble Bay ↗</span></a><a class="shot" href="https://divine-felix.github.io/mochi-metro/"><div class="screen"><video playsinline muted loop preload="none" poster="mochi-metro.jpg" src="mochi-metro.mp4"></video></div><strong>Your ticket awaits.</strong><span>Mochi Metro ↗</span></a><a class="shot" href="https://divine-felix.github.io/noctra-gt/"><div class="screen"><img src="noctra-gt.jpg" alt="Noctra GT"></div><strong>Look under the skin.</strong><span>Noctra GT ↗</span></a><a class="shot" href="https://divine-felix.github.io/inside-the-reply/"><div class="screen"><img src="inside-the-reply.jpg" alt="Inside the Reply"></div><strong>Follow one message.</strong><span>Inside the Reply ↗</span></a></div></div>
 <div class=track id=work><div class=stage><video muted playsinline preload=auto poster=night.png src=road.mp4></video><canvas aria-label="Noctra GT exploded model"></canvas><div class=legend><h2>Noctra GT</h2><a href="https://divine-felix.github.io/noctra-gt/">Drive the full experience ↗</a></div><span id=parts>Body · Canopy · Wheels · Motors · Battery</span></div></div>
+<style>
+#figma{height:610svh;background:#070709;position:relative}
+#figma .studio{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at center,#211c30,transparent 61%),radial-gradient(#ffffff18 1px,transparent 1px) 0 0/25px 25px}
+#figma .launch{display:grid;justify-items:center;gap:28px;text-align:center}
+#figma h2{font-size:clamp(48px,8vw,124px)}
+#figma button{font:600 15px Arial;cursor:pointer}
+#figma #openFig{display:flex;align-items:center;gap:15px;padding:18px 34px;font-size:22px;background:#fafaff;color:#181620;border-radius:24px;box-shadow:0 9px #b3abce,0 20px 65px #a387ff4a}
+#figma .pointer{position:absolute;width:clamp(81px,10vw,148px);height:auto;top:0;left:0;filter:drop-shadow(0 10px 14px #0007);pointer-events:none;transform-origin:10% 9%}
+#figma .desk{position:absolute;inset:0;background:#f2f2f2;color:#202024;display:grid;grid-template-columns:205px 1fr 198px;grid-template-rows:58px 1fr 78px;font:13px Arial}
+#figma .desk[hidden]{display:none}
+#figma .bar,#figma .foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:white;border-bottom:1px solid #ddd}
+#figma .bar b{color:#202025}#figma .bar a{background:#0876d3;color:white;text-decoration:none;padding:10px 14px;border-radius:9px}
+#figma aside{background:white;padding:22px 12px;border:1px solid #ddd;line-height:2.4}
+#figma aside button,#figma .foot button{display:block;background:none;color:#292929;font:13px Arial;padding:11px 9px;text-align:left;border:0;width:100%;border-radius:7px}
+#figma aside button[aria-current=true]{background:#dceeff;color:#064d95}
+#figma .board{position:relative;overflow:hidden;background:radial-gradient(#0001 1px,transparent 1px) 0 0/21px 21px}
+#figma .art{position:absolute;inset:6% 5% 14%;display:flex;align-items:center;justify-content:center;gap:4%;perspective:1200px}
+#figma .art img{max-width:100%;max-height:100%;box-shadow:0 12px 28px #10152917;cursor:zoom-in}
+#figma .dual img{max-width:46%;border-radius:12px}
+#figma .art img:hover{outline:2px solid #147be4}
+#figma .dock{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;background:#222225;padding:5px;border-radius:14px;gap:6px;box-shadow:0 5px 18px #0002}
+#figma .dock button{padding:10px 14px;border:0;border-radius:10px;background:transparent;color:white;white-space:nowrap}
+#figma .dock .selected{background:#1278e6}
+#figma .foot{border-top:1px solid #ddd}
+#figma .foot button{width:auto;font-size:16px}
+#figma .foot button:hover{background:#eee}
+#figma canvas{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:8}
+#figma .flash{position:absolute;inset:0;pointer-events:none;background:white;opacity:0;z-index:7}
+#figma dialog{background:#171719;border:0;border-radius:16px;padding:15px;color:white}
+#figma dialog img{display:block;max-width:88vw;max-height:78svh;margin:10px auto}
+#figma dialog::backdrop{background:#000d}
+@media(min-width:921px){#figma .compare img{max-width:47%}}
+@media(max-width:920px){#figma .desk{grid-template-columns:1fr}#figma aside{display:none}#figma .bar,#figma .foot{padding:0 10px}#figma .bar b{font-size:12px}#figma .bar a{font-size:12px}#figma .art{inset:4% 4% 14%;flex-direction:column}#figma .compare img{max-height:47%}#figma .dual{flex-direction:row}#figma .dual img{max-height:100%}#figma .foot button{font-size:13px}#figma .foot strong{font-size:12px}nav{gap:8px;font-size:12px}nav a:first-child{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#figma{height:100svh}#figma .pointer{display:none}}
+</style>
+<div id="figma"><div class="studio">
+<div class="launch"><small>DIVINE FELIX　 /　 INTERFACE STUDIES</small><h2>Inside the file.</h2><button id="openFig"><svg width="24" height="36" viewBox="0 0 20 30"><path fill="#fa5535" d="M10 0H5a5 5 0 0 0 0 10h5Z"/><path fill="#ff867a" d="M10 0h5a5 5 0 0 1 0 10h-5Z"/><path fill="#a259ff" d="M10 10H5a5 5 0 0 0 0 10h5Z"/><circle cx="15" cy="15" r="5" fill="#1abcfe"/><path fill="#09c486" d="M10 20H5a5 5 0 1 0 5 5Z"/></svg>Figma</button><small>Scroll or tap to open</small></div>
+<svg class="pointer" viewBox="0 0 130 140" aria-hidden="true"><path d="M10 18 Q7 5 21 11 L115 59 Q128 67 112 73 L77 81 L59 119 Q52 132 46 116Z" fill="#a68aff" stroke="white" stroke-width="8" stroke-linejoin="round"/></svg>
+<div class="desk" hidden>
+<div class="bar"><strong>F　⌄</strong><b>Devlix　/　UI studies</b><a target="_blank" rel="noopener">Open in Figma ↗</a></div>
+<aside><strong>Pages</strong><div class="pages"></div><hr><strong>Layers</strong><div class="layers"></div></aside>
+<div class="board"><div class="dock"><button class="selected">Home</button><button>Detail</button><button>Compare</button></div></div>
+<aside><strong>Design　　 Prototype</strong><hr>Canvas　　#F2F2F2<hr><strong>Frame</strong><div class="dims"></div><hr>Preview only<br>Use Open in Figma to<br>play the prototype.</aside>
+<div class="foot"><button>← Previous</button><strong aria-live="polite"></strong><button>Next →</button></div>
+</div><div class="flash"></div><canvas hidden></canvas><dialog><button>Close ×</button><img alt="Expanded design"></dialog>
+</div></div>
+<script>
+(()=>{
+const root=document.getElementById('figma'),q=s=>root.querySelector(s),desk=q('.desk'),pointer=q('.pointer'),btn=q('#openFig'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+const data=[['Casa Sur','1-6','1-17','Architecture'],['Pulp!','1-30','1-39','Beverage'],['Ramble','2-2','2-13','Alpine guide'],['Cadence','2-28','2-49','Cycling'],['Hush','2-72','2-116','Music desktop']]
+let ready=false,busy=false,idx=-1,mode=0
+const tabs=[...root.querySelectorAll('.dock button')],cards=data.map(([name,a,b,label],i)=>{
+let card=document.createElement('div');card.className='art'
+for(let [j,id] of [a,b].entries()){let img=new Image();img.src='studies/'+id+'.webp';img.alt=name+(j?' detail':' home');img.tabIndex=0;img.onclick=()=>{q('dialog img').src=img.src;q('dialog').showModal()};img.onkeydown=e=>{if(e.key==='Enter')img.click()};card.append(img)}
+q('.board').prepend(card);let button=document.createElement('button');button.textContent='0'+(i+1)+'　'+name;button.onclick=()=>go(i);q('.pages').append(button);return card})
+q('dialog button').onclick=()=>q('dialog').close()
+function display(i,m,force=false){
+if(idx===i&&mode===m&&!force)return
+let direction=i>=idx?1:-1;idx=i;mode=m
+cards.forEach((card,k)=>{card.style.display=k===i?'flex':'none';card.classList.toggle('compare',m===2);card.classList.toggle('dual',m===2&&[2,3].includes(i));[...card.children].forEach((img,j)=>img.style.display=m===2||m===j?'block':'none');q('.pages').children[k].setAttribute('aria-current',String(i===k))})
+let [name,a,b,label]=data[i]
+q('.bar a').href='https://www.figma.com/design/LGT4ajpdVvJ25HhSVgkigK/Devlix?node-id='+(m===1?b:a)
+q('.foot strong').textContent=(i+1)+' / 5　'+name
+q('.dims').textContent=[2,3].includes(i)?'390 × 844':'1280 × 820'
+q('.layers').innerText='#  '+label+'\n　◇  Home\n　◇  Detail'
+tabs.forEach((t,k)=>t.classList.toggle('selected',k===m))
+if(!reduced)cards[i].animate([{opacity:0,transform:'perspective(1000px) translateX('+direction*32+'%) rotateY('+direction*-14+'deg) scale(.85)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'})
+}
+tabs.forEach((el,k)=>el.onclick=()=>display(idx,k))
+function go(i){i=(i+5)%5;if(reduced)display(i,0);else window.scrollTo({top:root.offsetTop+(.24+i*.17)*(root.offsetHeight-q('.studio').offsetHeight),behavior:'instant'})}
+q('.foot button').onclick=()=>go(idx-1);q('.foot button:last-child').onclick=()=>go(idx+1)
+function reveal(){ready=true;busy=false;desk.hidden=false;q('.launch').style.visibility='hidden';pointer.style.display='none';update()}
+function cloud(){
+let cv=q('canvas'),g=cv.getContext('2d'),w=cv.width=680,h=cv.height=Math.round(680*innerHeight/innerWidth),start=performance.now()
+cv.hidden=false
+let points=Array.from({length:68},(_,i)=>[i*2.4,.18+Math.random()*.68,.1+Math.random()*.28])
+q('.flash').animate([{opacity:0},{opacity:1,offset:.42},{opacity:1,offset:.57},{opacity:0}],{duration:1280})
+function draw(now){
+let t=Math.min(1,(now-start)/1280);g.clearRect(0,0,w,h)
+for(let [a,d,r] of points){let s=Math.hypot(w,h)*t,x=w/2+Math.cos(a+t*.26)*s*d,y=h*.55+Math.sin(a+t*.26)*s*d,rad=1+r*s,grad=g.createRadialGradient(x,y,0,x,y,rad);grad.addColorStop(0,'#fff');grad.addColorStop(.48,'#f4f2ffbd');grad.addColorStop(1,'#ffffff00');g.globalAlpha=Math.min(1,3*(1-t));g.fillStyle=grad;g.fillRect(x-rad,y-rad,rad*2,rad*2)}
+if(t>=.46&&!ready)reveal()
+if(t<1)requestAnimationFrame(draw);else cv.hidden=true}
+requestAnimationFrame(draw)}
+function open(){if(ready||busy)return;busy=true;if(reduced)return reveal()
+pointer.style.transition='transform .38s cubic-bezier(.22,1,.36,1)';pointer.style.transform=target(.025,.013)
+setTimeout(()=>{btn.animate([{transform:'scale(1)'},{transform:'scale(.87)'},{transform:'scale(1)'}],320);cloud()},390)}
+function target(x,y){let b=btn.getBoundingClientRect(),s=q('.studio').getBoundingClientRect();return 'translate('+(b.left+b.width/2-s.left+x*s.width-12)+'px,'+(b.top+b.height/2-s.top+y*s.height-10)+'px)'}
+function update(){let p=-root.getBoundingClientRect().top/Math.max(1,root.offsetHeight-q('.studio').offsetHeight)
+if(ready){if(!reduced&&p<-.16){ready=false;desk.hidden=true;q('.launch').style.visibility='';pointer.style.display='';pointer.style.transition='none'}else{let i=reduced?Math.max(idx,0):Math.max(0,Math.min(4,Math.round((p-.24)/.17)));if(i!==idx)display(i,0);return}}
+if(busy)return
+let t=1-Math.max(0,Math.min(1,p/.135));pointer.style.transform=target(.115+.22*t,.08+.16*t);if(p>=.135)open()}
+btn.onclick=open;addEventListener('scroll',update,{passive:true});addEventListener('resize',update);if(reduced)open();else update()
+})()
+</script>
 <section class=pair id=skills><div><h2>My toolkit</h2><p>Choose a tool to see where I use it.</p><h3 id=toolname>Flutter</h3><p id=uses>Chord Hands Academy · Naevuu · RootCare</p></div><div class=orbit><div class=core></div><button class=tool aria-label="Flutter"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Flutter</title><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg></button><button class=tool aria-label="Python"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Python</title><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg></button><button class=tool aria-label="Figma"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Figma</title><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></button><button class=tool aria-label="three.js"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Three.js</title><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg></button></div></section>
 <section id=glass><h2>Liquid glass</h2><p>Drag the lens to bend the light. Tap the button to reshape it.</p><div id=tank><canvas id=liquid aria-label="Interactive refracting glass and merging colour fields"></canvas><button id=morph>Reshape ↔</button></div></section>
 
