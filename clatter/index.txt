@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+2:"/clatter/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/clatter/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+8:"/clatter/_next/static/chunks/2wk2ic8beidl8.js"
+9:"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js"
+a:I[73070,["$2","$8","$9"],"BasketProvider"]
+b:I[73761,["$2","$8","$9"],"Header"]
+c:I[73761,["$2","$8","$9"],"Footer"]
+e:"/clatter/_next/static/chunks/1z6m0_whnt5ap.js"
+f:I[21263,["$2","$8","$9","$e"],"Home"]
+10:I[97367,["$2"],"OutletBoundary"]
+11:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+19:I[68027,["$2"],"default",1]
+:HL["/clatter/_next/static/chunks/44qksxiongi4o.css","style"]
+:HC["/",""]
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Lf",null,{}],[["$","script","script-0",{"src":"/clatter/_next/static/chunks/1z6m0_whnt5ap.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":false,"v":null}}]]
+7:[["children",{"s":"(shop)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/clatter/_next/static/chunks/2wk2ic8beidl8.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":[["$","a",null,{"href":"#main","className":"btn btn-milk fixed left-3 top-3 z-50 -translate-y-24 focus:translate-y-0","children":"Skip to the pots"}],["$","$Lb",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"className":"min-h-[60vh] outline-none","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$Lc",null,{}]]}]]}],"p":false,"v":null},"c":"$Qd"}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/44qksxiongi4o.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/clatter/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-glaze":"blueberry","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var g=JSON.parse(localStorage.getItem('clatter.v1')||'{}').glaze;if(/^(tomato|yolk|pea|milk)$/.test(g))document.documentElement.dataset.glaze=g}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":"$L15"}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":"$L18"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$19",[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/44qksxiongi4o.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"qgkvTaO08yMC4yDeIZX4S"}
+15:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1a:I[27201,["$2"],"IconMark"]
+12:null
+18:[["$","title","0",{"children":"Clatter, enamelware in five colours"}],["$","meta","1",{"name":"description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","2",{"property":"og:title","content":"Clatter, enamelware in five colours"}],["$","meta","3",{"property":"og:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","4",{"property":"og:site_name","content":"Clatter (sample shop)"}],["$","meta","5",{"property":"og:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Clatter, enamelware in five colours"}],["$","meta","9",{"name":"twitter:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","10",{"name":"twitter:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","link","11",{"rel":"icon","href":"/clatter/img/icon.svg"}],["$","$L1a","12",{}]]

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/eat-me-first/">
+  <meta charset="UTF-8">
+  <title>Eat Me First, a fridge app (sample)</title>
+  <meta name="description" content="A phone app that knows what in your fridge goes off next, and what to cook with it. A sample app by Divine Felix, built in Flutter.">
+  <meta property="og:title" content="Eat Me First, a fridge app (sample)">
+  <meta property="og:description" content="It knows what in your fridge goes off next, and what to cook with it.">
+  <meta name="theme-color" content="#4A1C46">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Eat Me First">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #4a1c46; }
+    #wait { position: fixed; inset: 0; display: grid; place-content: center; gap: 22px; justify-items: center; color: #fff; font: 600 18px/1.4 system-ui, sans-serif; text-align: center; padding: 24px; }
+    #wait img { width: 128px; height: 128px; border-radius: 28px; }
+  </style>
+</head>
+<body>
+  <div id="wait"><img src="icons/Icon-192.png" alt=""><span id="said" role="status">Opening the fridge</span><noscript>This app needs JavaScript.</noscript></div>
+  <script>
+    addEventListener('flutter-first-frame', () => document.getElementById('wait').remove());
+    setTimeout(() => { const s = document.getElementById('said'); if (s) s.textContent = 'Still opening. The first visit downloads the app, after that it’s quick.'; }, 7000);
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

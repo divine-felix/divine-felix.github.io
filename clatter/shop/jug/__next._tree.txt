@@ -1,0 +1,7 @@
+:HL["/clatter/_next/static/chunks/44qksxiongi4o.css","style"]
+:HC["/",""]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"jug","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"shop","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(shop)","h":262240,"c":"$Q2"}]]
+0:{"b":"qgkvTaO08yMC4yDeIZX4S","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

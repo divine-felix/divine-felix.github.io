@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:"/clatter/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/clatter/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+a:"/clatter/_next/static/chunks/2wk2ic8beidl8.js"
+b:"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js"
+c:I[73070,["$2","$a","$b"],"BasketProvider"]
+d:I[73761,["$2","$a","$b"],"Header"]
+e:I[73761,["$2","$a","$b"],"Footer"]
+19:"ViewportBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[27201,["$2"],"IconMark"]
+:HL["/clatter/_next/static/chunks/44qksxiongi4o.css","style"]
+8:X
+12:X
+12:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"grid gap-x-16 gap-y-8 px-5 py-12 sm:px-7 lg:grid-cols-[1fr_1.2fr] lg:px-14 lg:py-20","children":[["$","h1",null,{"className":"font-display text-[clamp(48px,8vw,120px)] leading-[0.88] lg:sticky lg:top-28 lg:self-start","children":"Treat it like glass that can cook"}],["$","dl",null,{"className":"border-t-[3px] border-ink","children":[["$","div","Can it go in the dishwasher?",{"className":"border-b border-line py-6","children":[["$","dt",null,{"className":"font-display text-[26px] leading-tight","children":"Can it go in the dishwasher?"}],["$","dd",null,{"className":"mt-2 max-w-[60ch] text-[19px]","children":"Yes. Dry it when it comes out, above all the rim, where bare steel can rust if water sits on it."}]]}],["$","div","Can it go in the microwave?",{"className":"border-b border-line py-6","children":[["$","dt",null,{"className":"font-display text-[26px] leading-tight","children":"Can it go in the microwave?"}],["$","dd",null,{"className":"mt-2 max-w-[60ch] text-[19px]","children":"No. There’s steel under the glass."}]]}],["$","div","Something is burnt on. Now what?",{"className":"border-b border-line py-6","children":[["$","dt",null,{"className":"font-display text-[26px] leading-tight","children":"Something is burnt on. Now what?"}],["$","dd",null,{"className":"mt-2 max-w-[60ch] text-[19px]","children":"Fill it with water and a spoon of baking soda, simmer for ten minutes and wipe. Leave wire wool in the drawer."}]]}],["$","div","It has a chip",{"className":"border-b border-line py-6","children":[["$","dt",null,{"className":"font-display text-[26px] leading-tight","children":"It has a chip"}],["$","dd",null,{"className":"mt-2 max-w-[60ch] text-[19px]","children":"On the outside, carry on. On the inside, stop cooking in it, because the edge can keep flaking."}]]}],["$","div","How long does delivery take?",{"className":"border-b border-line py-6","children":["$L14","$L15"]}],"$L16"]}]]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$8"}}]]
+10:[["children",{"s":"care","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@11","v":"$12","s":"$8"},"c":"$Q13"}]]
+9:[["children",{"s":"(shop)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/clatter/_next/static/chunks/2wk2ic8beidl8.js","async":true}],["$","script","script-1",{"src":"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js","async":true}]],["$","$Lc",null,{"children":[["$","a",null,{"href":"#main","className":"btn btn-milk fixed left-3 top-3 z-50 -translate-y-24 focus:translate-y-0","children":"Skip to the pots"}],["$","$Ld",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"className":"min-h-[60vh] outline-none","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]]}]}],["$","$Le",null,{}]]}]]}],"p":"$@f","v":null,"s":"$8"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/44qksxiongi4o.css","precedence":"next"}],["$","script","script-0",{"src":"/clatter/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","data-glaze":"blueberry","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var g=JSON.parse(localStorage.getItem('clatter.v1')||'{}').glaze;if(/^(tomato|yolk|pea|milk)$/.test(g))document.documentElement.dataset.glaze=g}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]]}]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Care and delivery | Clatter"}],["$","meta","1",{"name":"description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","2",{"property":"og:title","content":"Care and delivery | Clatter"}],["$","meta","3",{"property":"og:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","4",{"property":"og:site_name","content":"Clatter (sample shop)"}],["$","meta","5",{"property":"og:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Care and delivery | Clatter"}],["$","meta","9",{"name":"twitter:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","10",{"name":"twitter:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","link","11",{"rel":"icon","href":"/clatter/img/icon.svg"}],["$","$L1e","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$8"}},"u":"$@20","b":"qgkvTaO08yMC4yDeIZX4S"}
+21:I[97367,["$2"],"OutletBoundary"]
+14:["$","dt",null,{"className":"font-display text-[26px] leading-tight","children":"How long does delivery take?"}]
+15:["$","dd",null,{"className":"mt-2 max-w-[60ch] text-[19px]","children":"Standard takes 3 to 5 working days and is free from $90. Express comes the next working day for $14."}]
+16:["$","div","Can I send it back?",{"className":"border-b border-line py-6","children":[["$","dt",null,{"className":"font-display text-[26px] leading-tight","children":"Can I send it back?"}],["$","dd",null,{"className":"mt-2 max-w-[60ch] text-[19px]","children":"Within 30 days if it’s unused. Mugs with a name on them stay with you."}]]}]
+17:["$","$L21",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@22"}]}]
+8:300
+22:null
+20:true
+8:C
+11:"$undefined"
+f:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+18:"$undefined"

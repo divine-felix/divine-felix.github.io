@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:"/clatter/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/clatter/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+a:"/clatter/_next/static/chunks/2wk2ic8beidl8.js"
+b:"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js"
+c:I[73070,["$2","$a","$b"],"BasketProvider"]
+d:I[73761,["$2","$a","$b"],"Header"]
+e:I[73761,["$2","$a","$b"],"Footer"]
+16:"/clatter/_next/static/chunks/1fdqwusdteuor.js"
+17:I[68541,["$2","$a","$b","$16"],"ProductPage"]
+18:I[97367,["$2"],"OutletBoundary"]
+19:"$Sreact.suspense"
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/clatter/_next/static/chunks/44qksxiongi4o.css","style"]
+8:X
+12:X
+12:C
+15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L17",null,{"p":{"slug":"plate","name":"Dinner plate","kind":"eat","line":"Coloured on both sides. Sold one at a time.","about":"A wide, flat plate with a rim that catches gravy. The picture shows three because they look better stacked.","sizes":[{"id":"26cm","label":"26 cm","price":1800}],"facts":[["Across","26 cm"],["Weight","330 g"],["Dishwasher","Yes. Dry it after"]],"pairs":["bowl","mug","jug"]}}],[["$","script","script-0",{"src":"/clatter/_next/static/chunks/1fdqwusdteuor.js","async":true}]],["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":"$@1b","v":null,"s":"$8"}}]]
+13:[["children",{"s":{"n":"slug","t":"d","k":"plate","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@14","v":"$12","s":"$8"},"c":"$Q15"}]]
+10:[["children",{"s":"shop","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@11","v":"$12","s":"$8"},"c":"$Q13"}]]
+9:[["children",{"s":"(shop)","h":262240,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/clatter/_next/static/chunks/2wk2ic8beidl8.js","async":true}],["$","script","script-1",{"src":"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js","async":true}]],["$","$Lc",null,{"children":[["$","a",null,{"href":"#main","className":"btn btn-milk fixed left-3 top-3 z-50 -translate-y-24 focus:translate-y-0","children":"Skip to the pots"}],["$","$Ld",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"className":"min-h-[60vh] outline-none","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]]}]}],["$","$Le",null,{}]]}]]}],"p":"$@f","v":null,"s":"$8"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/44qksxiongi4o.css","precedence":"next"}],["$","script","script-0",{"src":"/clatter/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","data-glaze":"blueberry","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var g=JSON.parse(localStorage.getItem('clatter.v1')||'{}').glaze;if(/^(tomato|yolk|pea|milk)$/.test(g))document.documentElement.dataset.glaze=g}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]]}]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Dinner plate | Clatter"}],["$","meta","1",{"name":"description","content":"Coloured on both sides. Sold one at a time. A wide, flat plate with a rim that catches gravy. The picture shows three because they look better stacked."}],["$","meta","2",{"property":"og:title","content":"Dinner plate | Clatter"}],["$","meta","3",{"property":"og:description","content":"Coloured on both sides. Sold one at a time. A wide, flat plate with a rim that catches gravy. The picture shows three because they look better stacked."}],["$","meta","4",{"property":"og:image","content":"https://divine-felix.github.io/clatter/img/plate-tomato-800.webp"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"Dinner plate | Clatter"}],["$","meta","7",{"name":"twitter:description","content":"Coloured on both sides. Sold one at a time. A wide, flat plate with a rim that catches gravy. The picture shows three because they look better stacked."}],["$","meta","8",{"name":"twitter:image","content":"https://divine-felix.github.io/clatter/img/plate-tomato-800.webp"}],["$","link","9",{"rel":"icon","href":"/clatter/img/icon.svg"}],["$","$L20","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$8"}},"u":"$@22","b":"qgkvTaO08yMC4yDeIZX4S"}
+1a:null
+8:300
+22:true
+8:C
+14:"$undefined"
+11:"$undefined"
+f:"$undefined"
+7:"$undefined"
+21:"$undefined"
+1b:"$undefined"
