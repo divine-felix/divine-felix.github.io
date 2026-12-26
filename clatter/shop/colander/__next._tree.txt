@@ -1,7 +1,7 @@
-:HL["/clatter/_next/static/chunks/0eun_m7uk_1tz.css","style"]
+:HL["/clatter/_next/static/chunks/1fx2j4rhi-0dk.css","style"]
 :HC["/",""]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"colander","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"shop","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(shop)","h":262240,"c":"$Q2"}]]
-0:{"b":"dl41XyBHTr2CNHXqfU8eK","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"KwMVrV0EyBSmCaqqvchhH","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
