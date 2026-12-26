@@ -1,6 +1,6 @@
 import { DAY, HOUR, MIN, dayStart, daylight, falling, height, isoDay, longDay, lows, shortDay, time } from './tide.js';
 import { WALKS, dayState, next, open, sessions, validEmail } from './walks.js';
-import { $, count, el, fault, money, svg } from './dom.js';
+import { $, count, el, fault, money, photo, svg } from './dom.js';
 import { get, set, watch } from './store.js';
 
 /* ---------- the bay ---------- */
@@ -60,7 +60,8 @@ $('#prev').onclick = () => { setDay(day - DAY); if ($('#prev').hidden) $('#after
 /* ---------- walks and the two-week strip ---------- */
 function list() {
   $('#list').replaceChildren(...Object.entries(WALKS).map(([id, w]) => { const s = next(id, get(), Date.now()); return el('li', {},
-    el('div', {}, el('h3', {}, w.name), el('p', {}, w.line)),
+    photo(w.photo, w.alt, '(min-width: 901px) 33vw, 100vw'),
+    el('h3', {}, w.name), el('p', {}, w.line),
     el('dl', {}, el('dt', {}, 'Out for'), el('dd', {}, w.length >= 2 * HOUR ? `${w.length / HOUR} hours, ${w.km} km` : `${w.length / MIN} minutes, ${w.km} km`), el('dt', {}, 'Price'), el('dd', {}, `${money(w.adult)}, children ${money(w.child)}`), el('dt', {}, 'Next'), el('dd', {}, s ? `${shortDay(s.start)}, ${time(s.start)}, ${count(s.left, 'place')}` : 'Nothing in the next three months')),
     el('a', { class: 'flag', href: `book.html?walk=${id}${s ? `&day=${isoDay(s.start)}` : ''}`, 'aria-label': `Book ${w.name}` }, 'Book')); }));
 }

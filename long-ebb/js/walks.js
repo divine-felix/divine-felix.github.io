@@ -2,11 +2,11 @@
 import { DAY, HOUR, MIN, daylight, dayStart, lows } from './tide.js';
 
 export const WALKS = {
-  island: { name: 'Across to Inch Tarrow', length: 3.5 * HOUR, before: 1.75 * HOUR, km: 9, adult: 38, child: 24, age: 10, seats: 14, below: 2.3,
+  island: { name: 'Across to Inch Tarrow', length: 3.5 * HOUR, before: 1.75 * HOUR, km: 9, adult: 38, child: 24, age: 10, seats: 14, below: 2.3, photo: 'island', alt: 'Marker poles leading over rippled sand to a low island with a lighthouse',
     line: 'All the way over the sands to the island, tea from a flask at the old light, and back before the channel fills.' },
-  edge: { name: 'To the water’s edge', length: 2 * HOUR, before: 1 * HOUR, km: 4, adult: 22, child: 12, age: 5, seats: 18, below: 3.2,
+  edge: { name: 'To the water’s edge', length: 2 * HOUR, before: 1 * HOUR, km: 4, adult: 22, child: 12, age: 5, seats: 18, below: 3.2, photo: 'edge', alt: 'Still blue water meeting the last bank of rippled sand at dusk',
     line: 'Out past the last marker pole to where the sea has got to. Bare feet if you’re brave.' },
-  mud: { name: 'Mud and birds', length: 1.25 * HOUR, before: 0.75 * HOUR, km: 2, adult: 14, child: 7, age: 0, seats: 12, below: 9,
+  mud: { name: 'Mud and birds', length: 1.25 * HOUR, before: 0.75 * HOUR, km: 2, adult: 14, child: 7, age: 0, seats: 12, below: 9, photo: 'birds', alt: 'A flock of long-billed birds feeding on the wet sand',
     line: 'A slow loop near the shore with binoculars to share. Good for small legs and long questions.' },
 };
 export const NOTICE = 2 * HOUR, AHEAD = 90, PARTY = 8;

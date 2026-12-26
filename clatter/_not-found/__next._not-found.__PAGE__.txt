@@ -2,27 +2,30 @@
 2:"/clatter/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-5:"/clatter/_next/static/chunks/2-ue40fbvxqhl.js"
-6:I[22016,["$2","$5"],""]
-d:I[97367,["$2"],"OutletBoundary"]
-e:"$Sreact.suspense"
-11:"ViewportBoundary"
-12:I[97367,["$2"],"$11"]
-13:"MetadataBoundary"
-14:I[97367,["$2"],"$13"]
-15:I[27201,["$2"],"IconMark"]
-:HL["/clatter/_next/static/chunks/44qksxiongi4o.css","style"]
+5:"/clatter/_next/static/chunks/2swejxnwibmow.js"
+6:I[29306,["$2","$5"],"default"]
+d:I[47257,["$2"],"ClientPageRoot"]
+10:I[97367,["$2"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+18:I[27201,["$2"],"IconMark"]
+:HL["/clatter/_next/static/chunks/0eun_m7uk_1tz.css","style"]
 8:X
 b:X
 b:C
-c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[["$","script","script-0",{"src":"/clatter/_next/static/chunks/2-ue40fbvxqhl.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{"Component":"$6","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@e","$@f"]}}],[["$","script","script-0",{"src":"/clatter/_next/static/chunks/2swejxnwibmow.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$8"}}]]
 9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/44qksxiongi4o.css","precedence":"next"}],["$","script","script-0",{"src":"/clatter/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","data-glaze":"blueberry","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var g=JSON.parse(localStorage.getItem('clatter.v1')||'{}').glaze;if(/^(tomato|yolk|pea|milk)$/.test(g))document.documentElement.dataset.glaze=g}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]]}]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Clatter, enamelware in five colours"}],["$","meta","1",{"name":"description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","2",{"property":"og:title","content":"Clatter, enamelware in five colours"}],["$","meta","3",{"property":"og:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","4",{"property":"og:site_name","content":"Clatter (sample shop)"}],["$","meta","5",{"property":"og:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Clatter, enamelware in five colours"}],["$","meta","9",{"name":"twitter:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","10",{"name":"twitter:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","link","11",{"rel":"icon","href":"/clatter/img/icon.svg"}],["$","$L15","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"qgkvTaO08yMC4yDeIZX4S"}
-f:null
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/0eun_m7uk_1tz.css","precedence":"next"}],["$","script","script-0",{"src":"/clatter/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","data-glaze":"blueberry","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var g=JSON.parse(localStorage.getItem('clatter.v1')||'{}').glaze;if(/^(tomato|yolk|pea|milk)$/.test(g))document.documentElement.dataset.glaze=g}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","$L6",null,{}],[]]}]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Clatter, enamelware in five colours"}],["$","meta","1",{"name":"description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","2",{"property":"og:title","content":"Clatter, enamelware in five colours"}],["$","meta","3",{"property":"og:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","4",{"property":"og:site_name","content":"Clatter (sample shop)"}],["$","meta","5",{"property":"og:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Clatter, enamelware in five colours"}],["$","meta","9",{"name":"twitter:description","content":"A sample online shop with a working basket, checkout and owner dashboard. Designed and built by Divine Felix."}],["$","meta","10",{"name":"twitter:image","content":"https://divine-felix.github.io/clatter/img/share.jpg"}],["$","link","11",{"rel":"icon","href":"/clatter/img/icon.svg"}],["$","$L18","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$8"}},"u":"$@1a","b":"dl41XyBHTr2CNHXqfU8eK"}
+e:{}
+f:"$c:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+12:null
 8:300
-17:true
+1a:true
 8:C
 a:"$undefined"
 7:"$undefined"
-16:"$undefined"
-10:"$undefined"
+19:"$undefined"
+13:"$undefined"

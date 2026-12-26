@@ -2,11 +2,11 @@
 2:"/clatter/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-5:"/clatter/_next/static/chunks/2-ue40fbvxqhl.js"
-6:I[22016,["$2","$5"],""]
+5:"/clatter/_next/static/chunks/2swejxnwibmow.js"
+6:I[29306,["$2","$5"],"default"]
 a:"$Sreact.suspense"
-b:"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js"
-c:"/clatter/_next/static/chunks/14m7lm2a-f41-.js"
+b:"/clatter/_next/static/chunks/1eoq5qixfj64k.js"
+c:"/clatter/_next/static/chunks/0ikxvhrp7-hn5.js"
 d:I[22194,["$2","$b","$c"],"Owner"]
 e:I[97367,["$2"],"OutletBoundary"]
 10:"ViewportBoundary"
@@ -14,12 +14,12 @@ e:I[97367,["$2"],"OutletBoundary"]
 13:"MetadataBoundary"
 14:I[97367,["$2"],"$13"]
 16:I[68027,["$2"],"default",1]
-:HL["/clatter/_next/static/chunks/44qksxiongi4o.css","style"]
+:HL["/clatter/_next/static/chunks/0eun_m7uk_1tz.css","style"]
 :HC["/",""]
 8:X
-9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$a",null,{"fallback":["$","div",null,{"className":"min-h-dvh bg-wash"}],"children":["$","$Ld",null,{}]}],[["$","script","script-0",{"src":"/clatter/_next/static/chunks/0a2ofkl2t_ovu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/clatter/_next/static/chunks/14m7lm2a-f41-.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$a",null,{"fallback":["$","div",null,{"className":"min-h-dvh bg-wash"}],"children":["$","$Ld",null,{}]}],[["$","script","script-0",{"src":"/clatter/_next/static/chunks/1eoq5qixfj64k.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/clatter/_next/static/chunks/0ikxvhrp7-hn5.js","async":true,"nonce":"$undefined"}]],["$","$Le",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
 7:[["children",{"s":"owner","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
-0:{"P":null,"c":["","owner",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/44qksxiongi4o.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/clatter/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-glaze":"blueberry","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var g=JSON.parse(localStorage.getItem('clatter.v1')||'{}').glaze;if(/^(tomato|yolk|pea|milk)$/.test(g))document.documentElement.dataset.glaze=g}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"grid min-h-dvh content-center justify-items-start gap-6 bg-pot px-6 text-pot-ink lg:px-14","children":[["$","h1",null,{"className":"font-display text-[clamp(52px,9vw,140px)] leading-[0.88]","children":"That page fell off the shelf"}],["$","$L6",null,{"href":"/shop/","className":"btn btn-milk text-ink","children":"Look at the pots"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/44qksxiongi4o.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"qgkvTaO08yMC4yDeIZX4S"}
+0:{"P":null,"c":["","owner",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/0eun_m7uk_1tz.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/clatter/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-glaze":"blueberry","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var g=JSON.parse(localStorage.getItem('clatter.v1')||'{}').glaze;if(/^(tomato|yolk|pea|milk)$/.test(g))document.documentElement.dataset.glaze=g}catch(e){}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L6",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[["$","link","0",{"rel":"stylesheet","href":"/clatter/_next/static/chunks/0eun_m7uk_1tz.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"dl41XyBHTr2CNHXqfU8eK"}
 8:C
 12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 17:I[27201,["$2"],"IconMark"]

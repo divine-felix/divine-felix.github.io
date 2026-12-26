@@ -1,6 +1,7 @@
 import { DAY, HOUR, MIN, dayStart, fromIso, isoDay, longDay, month, shortDay, time } from './tide.js';
 import { AHEAD, PARTY, WALKS, book, cancel, check, dayState, find, ics, makeRef, next, open, price } from './walks.js';
-import { $, count, el, fault, money, party } from './dom.js';
+import { $, count, el, fault, money, party, photo } from './dom.js';
+import { tideLine } from './line.js';
 import { get, set, watch } from './store.js';
 
 const main = $('#main'), q = new URLSearchParams(location.search), now = () => Date.now();
@@ -23,18 +24,19 @@ function field(id, label, props = {}, hint) { F[id] = el(props.rows ? 'textarea'
 const parts = { walk: el('div', { class: 'pick', role: 'radiogroup', 'aria-labelledby': 'h1' }), cal: el('div'), time: el('div', { class: 'pick', role: 'radiogroup', 'aria-labelledby': 'h3' }), timeBox: el('section'), party: el('div'), sum: el('div') };
 
 function drawWalks() {
-  parts.walk.replaceChildren(...Object.entries(WALKS).map(([id, w]) => el('label', {}, el('input', { type: 'radio', name: 'walk', value: id, checked: s.walk === id, onchange: () => { chooseWalk(id); place(); draw('walk'); } }),
-    el('span', {}, el('b', {}, w.name), el('small', {}, `${long(w)}, ${w.km} km, ${w.age ? `from age ${w.age}` : 'any age'}`)), el('span', { class: 'num' }, money(w.adult)))));
+  parts.walk.replaceChildren(...Object.entries(WALKS).map(([id, w]) => el('label', {}, el('input', { type: 'radio', name: 'walk', value: id, checked: s.walk === id, onchange: () => { chooseWalk(id); place(); draw('walk'); } }), photo(w.photo, '', '84px'),
+    el('span', {}, el('b', {}, w.name), el('small', {}, `${long(w)}, ${w.km} km, ${w.age ? `from age ${w.age}` : 'any age'}`)), el('span', { class: 'num price' }, money(w.adult)))));
 }
 function drawCal() {
   const first = dayStart(now()), last = first + AHEAD * DAY, m = new Date(s.month || first), y = m.getUTCFullYear(), mo = m.getUTCMonth(), start = Date.UTC(y, mo, 1), end = Date.UTC(y, mo + 1, 1), lead = (new Date(start).getUTCDay() + 6) % 7;
   const go = (n) => () => { s.month = Date.UTC(y, mo + n, 1); drawCal(); $(n < 0 ? '#m-back' : '#m-next')?.focus(); };
-  const rows = []; let row = [...Array(lead)].map(() => el('td'));
-  const days = []; for (let d = start; d < end; d += DAY) days.push(d);
+  const rows = [], monday = (d) => d - ((new Date(d).getUTCDay() + 6) % 7) * DAY, from = Math.max(start, Math.min(monday(first), end - DAY)); let row = [...Array(from === start ? lead : 0)].map(() => el('td'));
+  // Weeks that have gone are left out, so this month opens on the current one.
+  const days = []; for (let d = from; d < end; d += DAY) days.push(d);
   const focusDay = s.day >= start && s.day < end ? s.day : days.find((d) => dayState(s.walk, d, get(), now()).can) ?? start;
   for (const d of days) {
     const st = dayState(s.walk, d, get(), now()), t = st.all?.find(open);
-    row.push(el('td', {}, el('button', { type: 'button', 'data-day': String(d), tabindex: d === focusDay ? '0' : '-1', 'aria-pressed': String(s.day === d), 'aria-disabled': String(!st.can), 'aria-label': `${longDay(d)}. ${st.can ? `${st.all.filter(open).map((x) => `Leaves ${time(x.start)}, ${count(x.left, 'place')}`).join('. ')}` : st.why}`,
+    row.push(el('td', {}, el('button', { type: 'button', class: d < first ? 'gone' : undefined, 'data-day': String(d), tabindex: d === focusDay ? '0' : '-1', 'aria-pressed': String(s.day === d), 'aria-disabled': String(!st.can), 'aria-label': `${longDay(d)}. ${st.can ? `${st.all.filter(open).map((x) => `Leaves ${time(x.start)}, ${count(x.left, 'place')}`).join('. ')}` : st.why}`,
       onclick: () => { chooseDay(d); if (s.day) place(); draw('day'); $(`[data-day="${d}"]`).focus(); } }, el('b', {}, String(new Date(d).getUTCDate())), el('small', { class: 'num' }, t ? time(t.start) : st.why === 'Full' ? 'Full' : st.why === 'Called off' ? 'Off' : d < first ? '' : '\u2013'))));
     if (row.length === 7) { rows.push(el('tr', {}, row)); row = []; }
   }
@@ -60,10 +62,10 @@ function drawParty() {
 }
 function drawSum(problem) {
   const w = WALKS[s.walk], x = s.id && find(s.id, get(), now());
-  parts.sum.replaceChildren(...[el('h2', { style: 'font-size:34px' }, w.name), el('dl', { class: 'num' },
+  parts.sum.replaceChildren(...[el('div', { class: 'shot' }, photo(w.photo, '', '(min-width: 901px) 40vw, 100vw', { loading: 'eager' }), el('h2', {}, w.name), x && tideLine(x)), el('div', { class: 'facts' }, el('dl', { class: 'num' },
     el('dt', {}, 'Day'), el('dd', {}, s.day ? longDay(s.day) : 'Not picked yet'), el('dt', {}, 'Out'), el('dd', {}, x ? `${time(x.start)} to ${time(x.end)}` : s.day ? 'Pick a time' : '\u2013'), x && [el('dt', {}, 'Low tide'), el('dd', {}, `${time(x.low)}, ${x.height.toFixed(1)} metres`)], el('dt', {}, 'Who'), el('dd', {}, party(s.adults, s.children)), el('dt', {}, 'Meet'), el('dd', {}, 'The slipway, 15 minutes early')),
     el('p', { class: 'sum num' }, el('span', {}, 'Total'), el('span', {}, money(price(s.walk, s.adults, s.children)))), el('p', {}, 'You’d pay the guide on the day. This is a sample, so nothing is charged.'),
-    problem && el('p', { class: 'alert', role: 'alert', tabindex: '-1', id: 'problem' }, problem), el('button', { class: 'flag', form: 'book', disabled: s.busy, style: 'justify-self:start' }, s.busy ? 'Booking\u2026' : 'Book these places')].filter(Boolean));
+    problem && el('p', { class: 'alert', role: 'alert', tabindex: '-1', id: 'problem' }, problem), el('button', { class: 'flag', form: 'book', disabled: s.busy, style: 'justify-self:start' }, s.busy ? 'Booking\u2026' : 'Book these places'))].filter(Boolean));
 }
 function draw(from) { if (from !== 'walk') drawWalks(); drawCal(); if (from !== 'time') drawTimes(); drawParty(); drawSum(); }
 
@@ -96,15 +98,15 @@ function showBooking(ref, fresh = false) {
   const drawActs = () => acts.replaceChildren(...(gone || off ? [el('a', { class: 'flag', href: `book.html?walk=${b.walk}` }, 'Pick another day')] : past ? [el('a', { class: 'flag', href: 'book.html' }, 'Go again')] : sure
     ? [el('b', {}, 'Give up your places?'), el('button', { class: 'plain', onclick: () => { set(cancel(get(), ref)); showBooking(ref); $('h1').focus(); } }, 'Yes, cancel it'), el('button', { class: 'text', id: 'keep', onclick: () => { sure = false; drawActs(); } }, 'Keep my places')]
     : [el('button', { class: 'flag', onclick: () => { const u = URL.createObjectURL(new Blob([ics(b)], { type: 'text/calendar' })); el('a', { href: u, download: `long-ebb-${b.ref}.ics` }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000); } }, 'Add to my calendar'), el('button', { class: 'text', onclick: () => { sure = true; drawActs(); $('#keep').focus(); } }, 'Cancel this booking')]));
-  drawActs(); main.className = `done ${gone || off ? 'sand' : ''}`;
-  main.replaceChildren(el('h1', { tabindex: '-1' }, title), el('p', { style: 'font-size:21px' }, off ? `The guide wrote: “${off}”. You’d get your money back, or another day.` : gone ? 'Your places have gone back on sale.' : 'Keep this code. It’s how you change or cancel.'), gone ? '' : el('p', { class: 'ref', 'aria-label': `Booking code ${[...b.ref].join(' ')}` }, b.ref),
-    el('p', { style: 'font-size:21px' }, el('b', {}, WALKS[b.walk].name), el('br'), `${longDay(b.start)}, ${time(b.start)} to ${time(b.end)}`, sess && [el('br'), `Low tide ${time(sess.low)}`], el('br'), `${party(b.adults, b.children)}, ${money(b.total)} on the day`), acts, el('p', {}, el('a', { href: 'guide.html' }, 'See it on the guide’s side')));
+  drawActs(); main.className = 'beside done';
+  main.replaceChildren(photo(WALKS[b.walk].photo, WALKS[b.walk].alt, '(min-width: 901px) 50vw, 100vw', { loading: 'eager' }), el('div', { class: 'band' }, el('h1', { tabindex: '-1' }, title), el('p', { style: 'font-size:21px' }, off ? `The guide wrote: “${off}”. You’d get your money back, or another day.` : gone ? 'Your places have gone back on sale.' : 'Keep this code. It’s how you change or cancel.'), gone ? '' : el('p', { class: 'ref', 'aria-label': `Booking code ${[...b.ref].join(' ')}` }, b.ref),
+    el('p', { style: 'font-size:21px' }, el('b', {}, WALKS[b.walk].name), el('br'), `${longDay(b.start)}, ${time(b.start)} to ${time(b.end)}`, sess && [el('br'), `Low tide ${time(sess.low)}`], el('br'), `${party(b.adults, b.children)}, ${money(b.total)} on the day`), acts, el('p', {}, el('a', { href: 'guide.html' }, 'See it on the guide’s side'))));
   if (fresh) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
 }
 function showFind(tried) {
-  main.className = 'done'; const input = el('input', { id: 'code', maxlength: 5, autocomplete: 'off', autocapitalize: 'characters', style: 'max-width:200px;text-transform:uppercase;font-size:24px;letter-spacing:.1em', value: tried && /^\w{1,5}$/.test(tried) ? tried : '' });
-  main.replaceChildren(el('h1', { tabindex: '-1' }, 'Find your booking'), el('form', { class: 'stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); const c = input.value.trim().toUpperCase(); if (!get().bookings.some((b) => b.ref === c)) { fault(input, c.length < 5 ? 'Codes have five letters and numbers.' : 'No booking with that code in this browser. Check the letters.'); return input.focus(); } history.pushState(null, '', `?ref=${c}`); showBooking(c); } },
-    el('div', { class: 'f' }, el('label', { for: 'code' }, 'Booking code'), input), el('div', {}, el('button', { class: 'flag' }, 'Find it'))), el('p', {}, el('a', { href: 'book.html' }, 'Book a new walk')));
+  main.className = 'beside done'; const input = el('input', { id: 'code', maxlength: 5, autocomplete: 'off', autocapitalize: 'characters', style: 'max-width:200px;text-transform:uppercase;font-size:24px;letter-spacing:.1em', value: tried && /^\w{1,5}$/.test(tried) ? tried : '' });
+  main.replaceChildren(photo('steps', 'Bare footprints crossing the sand', '(min-width: 901px) 50vw, 100vw', { loading: 'eager' }), el('div', { class: 'band' }, el('h1', { tabindex: '-1' }, 'Find your booking'), el('form', { class: 'stack', novalidate: true, onsubmit: (e) => { e.preventDefault(); const c = input.value.trim().toUpperCase(); if (!get().bookings.some((b) => b.ref === c)) { fault(input, c.length < 5 ? 'Codes have five letters and numbers.' : 'No booking with that code in this browser. Check the letters.'); return input.focus(); } history.pushState(null, '', `?ref=${c}`); showBooking(c); } },
+    el('div', { class: 'f' }, el('label', { for: 'code' }, 'Booking code'), input), el('div', {}, el('button', { class: 'flag' }, 'Find it'))), el('p', {}, el('a', { href: 'book.html' }, 'Book a new walk'))));
   if (tried) fault(input, 'No booking with that code in this browser. Check the letters.');
 }
 function route() { const p = new URLSearchParams(location.search); if (p.has('ref')) showBooking(p.get('ref').toUpperCase()); else if (p.has('find')) showFind(); else showForm(); }

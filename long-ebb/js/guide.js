@@ -1,6 +1,7 @@
 import { DAY, dayStart, longDay, shortDay, time } from './tide.js';
 import { WALKS, people, sessions } from './walks.js';
-import { $, count, el, party } from './dom.js';
+import { $, count, el, party, photo } from './dom.js';
+import { tideLine } from './line.js';
 import { get, set, watch } from './store.js';
 
 const say = (t) => { $('#toast').textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { $('#toast').textContent = ''; }, 3500); };
@@ -19,7 +20,7 @@ function sheet() {
   const tick = (ref, on) => { const h = new Set(get().here[id] ?? []); on ? h.add(ref) : h.delete(ref); set({ ...get(), here: { ...get().here, [id]: [...h] } }); $(`#h-${ref}`)?.focus(); };
   const off = (why) => { const o = { ...get().off }; if (why) o[id] = why; else delete o[id]; asking = false; set({ ...get(), off: o }); say(why ? 'Walk called off. The website shows it now' : 'Walk is back on'); };
   $('#sheet').replaceChildren(
-    el('h1', { style: 'font-size:clamp(34px,4.4vw,60px)' }, w.name), el('p', { style: 'font-size:20px;margin-top:10px', class: 'num' }, `${longDay(s.start)}, ${time(s.start)} to ${time(s.end)}. Low tide ${time(s.low)} at ${s.height.toFixed(1)} metres.`),
+    el('div', { class: 'shot' }, photo(w.photo, '', '(min-width: 901px) 70vw, 100vw', { loading: 'eager' }), el('div', {}, el('h1', {}, w.name), el('p', { class: 'num' }, `${longDay(s.start)}, ${time(s.start)} to ${time(s.end)}. Low tide ${time(s.low)} at ${s.height.toFixed(1)} metres.`)), tideLine(s)),
     s.off ? el('div', { class: 'alert row', style: 'margin-top:18px;border:2px solid var(--bad)' }, el('b', {}, `Called off: ${s.off}`), el('button', { class: 'plain', onclick: () => off(null) }, 'Put it back on'))
       : asking ? el('div', { class: 'row', style: 'margin-top:18px', role: 'group', 'aria-label': 'Why?' }, el('b', {}, 'Why?'), ...REASONS.map((r) => el('button', { class: 'plain', onclick: () => off(r) }, r)), el('button', { class: 'text', onclick: () => { asking = false; draw(); $('#call').focus(); } }, 'Keep it on'))
       : el('div', { class: 'row', style: 'margin-top:18px' }, el('button', { class: 'plain', onclick: () => print() }, 'Print the list'), el('button', { class: 'text', id: 'call', onclick: () => { asking = true; draw(); $('#sheet .plain').focus(); } }, 'Call it off')),

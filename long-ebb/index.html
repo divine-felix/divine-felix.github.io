@@ -21,24 +21,25 @@
   </div>
 </section>
 <main>
-  <section class="band sand" id="walks"><h2>Three ways out</h2><ul class="walks" id="list"></ul></section>
-  <section class="band slate"><h2>The tide writes the timetable</h2><p style="margin-top:20px;font-size:20px">Low tide comes about 50 minutes later each day, and every second week it drops much further. So there’s no “every Saturday at ten”. These are the next two weeks. Pick a dot to book that day.</p>
+  <section class="band" id="walks"><h2>Three ways out</h2><ul class="walks" id="list"></ul></section>
+  <section class="band slate"><h2>The tide writes the timetable</h2><p class="lead">Low tide comes about 50 minutes later each day, and every second week it drops much further. So there’s no “every Saturday at ten”. These are the next two weeks. Pick a dot to book that day.</p>
     <div class="strip" id="strip" tabindex="0" role="region" aria-label="Low tides for the next two weeks"></div>
     <p class="key"><span><i class="go"></i>We walk at this low tide</span><span><i></i>Too dark, too high or full</span></p></section>
-  <section class="band two" id="bring"><div><h2>Bring less than you think</h2><p style="margin-top:20px;font-size:20px">You’ll get wet to the knee. That’s normal, and the best part.</p></div>
-    <ul class="lines"><li><b>Shorts, or trousers that roll up</b>Wet denim is heavy and cold for hours.</li><li><b>Old trainers or bare feet</b>Wellies fill up and stay full. We have a box of spare shoes.</li><li><b>A windproof layer</b>There’s nothing out there to stand behind.</li><li><b>Water and something to eat</b>The island has a bench and a view. It doesn’t have a shop.</li></ul></section>
+  <section class="beside" id="bring"><img src="img/steps.webp" srcset="img/steps-s.webp 640w, img/steps.webp 1280w" sizes="(min-width: 901px) 50vw, 100vw" width="1280" height="1600" loading="lazy" alt="Bare footprints crossing the sand beside the marker poles">
+    <div class="band"><h2>Bring less than you think</h2><p class="lead">You’ll get wet to the knee. That’s normal, and the best part.</p><ul class="lines"><li><b>Shorts, or trousers that roll up</b>Wet denim is heavy and cold for hours.</li><li><b>Old trainers or bare feet</b>Wellies fill up and stay full. We have a box of spare shoes.</li><li><b>A windproof layer</b>There’s nothing out there to stand behind.</li><li><b>Water and something to eat</b>The island has a bench and a view. It doesn’t have a shop.</li></ul></div></section>
   <section class="band sand two"><div><h2>Good questions</h2></div><div>
     <details><summary>Is it safe?</summary><p>With a guide, yes. We leave on a falling tide, follow the poles and turn back with an hour in hand. Please never cross alone. The channel behind you fills first.</p></details>
     <details><summary>What if the weather turns?</summary><p>We walk in rain. We don’t walk in fog, lightning or strong wind. If we call it off, you choose another day or your money back.</p></details>
     <details><summary>Can children come?</summary><p>Mud and birds is for any age. The water’s edge is from age 5, and the island is from age 10. Every booking needs one adult.</p></details>
     <details><summary>Can I bring a dog?</summary><p>On a lead, on the two longer walks. Not on Mud and birds, because of the birds.</p></details></div></section>
-  <section class="band two" id="private"><div><h2>Have the bay to yourselves</h2><p style="margin-top:20px;font-size:20px">Schools, birthdays, scattered ashes, a proposal. Tell us what it’s for and we’ll match it to a tide.</p></div>
+  <section id="private"><div class="wide-photo"><img src="img/bay.webp" srcset="img/bay-s.webp 900w, img/bay.webp 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" alt="The island and its lighthouse at low tide, with nobody in sight"><h2>Have the bay to yourselves</h2></div>
+    <div class="band two"><p class="lead">Schools, birthdays, scattered ashes, a proposal. Tell us what it’s for and we’ll match it to a tide.</p>
     <form class="stack" id="ask" novalidate>
       <div class="half"><div class="f"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name"></div><div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div></div>
       <div class="half"><div class="f"><label for="q-size">How many people</label><input id="q-size" name="size" inputmode="numeric"></div><div class="f"><label for="q-date">Rough date (optional)</label><input id="q-date" name="date" type="date"></div></div>
       <div class="f"><label for="q-text">What’s it for?</label><textarea id="q-text" name="text" maxlength="600"></textarea></div>
       <div><button class="flag">Send to the guides</button></div><p id="asked" role="status"></p>
-    </form></section>
+    </form></div></section>
 </main>
 <footer class="foot"><div><p style="font:600 44px/1 var(--serif)">Long Ebb</p><p style="margin-top:14px;max-width:52ch">A made-up company. Divine Felix designed and built this site to show how he works, including the pictures of the bay. Nobody is waiting on the slipway.</p></div><ul><li><a href="book.html">Book a walk</a></li><li><a href="book.html?find">Change a booking</a></li><li><a href="guide.html">Guide’s side</a></li><li><a href="https://divine-felix.github.io/">Divine Felix’s other work</a></li></ul></footer>
 <script type="module" src="js/home.js"></script>
