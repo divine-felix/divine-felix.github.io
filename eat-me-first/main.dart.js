@@ -44471,7 +44471,7 @@ r=t.p
 p=A.b([A.D_(B.dE,-0.05,A.dJ(o,A.ay("Eat me\nfirst",o,o,o,A.eL(112,B.v,0.8,B.ax),o,o,o),B.B,B.bZ,o,o,o,o,o,o,B.GV,o,o,o)),B.Ub,A.ay("A phone app that knows what in your fridge goes off next, and what to cook with it.",o,o,o,A.bW(B.k,1.35,24,B.fa),o,o,o),B.AO,A.ay("Try it: tap the spinach, cook something from Supper, or add food with the yellow button. It all stays in this browser.",o,o,o,A.bW(B.oc,1.35,18,B.F),o,o,o)],r)
 if(m>760)B.c.R(p,A.b([B.U9,B.a1z],r))
 p.push(B.AQ)
-p.push(A.ay("A sample app designed and built by Divine Felix in Flutter. One codebase for Android, iPhone and the web.",o,o,o,A.bW(B.EL,1.35,16,B.F),o,o,o))
+p.push(A.ay("A sample app in Flutter. Divine Felix directed it, and AI tools designed and built it. One codebase for Android, iPhone and the web.",o,o,o,A.bW(B.EL,1.35,16,B.F),o,o,o))
 m=A.cx(p,B.ao,B.A,B.bu)
 return A.fV(B.K,!0,o,A.hd(A.axF(l<980?q:A.cO(A.b([new A.eP(B.Cy,m,o),B.U4,q],r),B.S,B.A,B.bu,0),B.H3),o,o),B.B,B.eR,0,o,o,o,o,o,B.c5)}}
 A.VG.prototype={
