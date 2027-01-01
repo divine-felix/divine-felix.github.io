@@ -62,5 +62,7 @@ addEventListener('popstate',()=>{const i=at(location.hash);if(i>=0)setTimeout(()
 box.addEventListener('focusin',e=>{const i=arts.findIndex(a=>a.contains(e.target));if(i>=0&&i!==cur&&e.target.matches(':focus-visible'))go(i)});
 const fix=()=>{size();T0=top0()};addEventListener('resize',fix);fix();new ResizeObserver(()=>{T0=top0()}).observe(document.body);
 const i=at(location.hash);if(i>=0)go(i,false);shown=pos();load(0,1);load(1);draw(...split(shown));kick();
+// the chapters can be jumped to, so their first pictures come early
+addEventListener('load',()=>setTimeout(()=>{if(!navigator.connection?.saveData)D.ch.forEach(c=>load(ids.indexOf(c[0])))},1200));
 window.__reel={go,load:i=>load(i,1),draw:u=>{cancelAnimationFrame(run);run=1;draw(...split(u))},N,SLOT,get T0(){return T0},get h(){return h0}};
 })();
