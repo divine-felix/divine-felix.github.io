@@ -40,3 +40,37 @@ section>header,.lead .w,.g,.g .full,.pg,.how ol{grid-template-columns:1fr}.lead 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lead{overflow:clip}.wide{animation:near linear both;animation-timeline:view();animation-range:entry 0% cover 60%}@keyframes near{from{transform:scale(1.14)}to{transform:none}}}}
 @media(min-width:800px) and (max-width:1250px){.hero>img{height:88%;right:-9%}}
+
+/* ---- the work: one screen that turns over, and the table turns with it ---- */
+.sc{display:grid;grid-template-columns:1fr 1.45fr;background:var(--c);color:var(--i);align-items:end}
+.sc .cover{order:2;height:100%;object-fit:cover}.sc .w{max-width:none;align-content:end}
+.sc h2{font-size:clamp(44px,5.9vw,124px);letter-spacing:-.055em;line-height:.88;margin:0 0 .12em -.04em}
+.sc .w p{max-width:27em}.sc .k{font-weight:640}.sc .t{font-size:.86em}
+@media(max-width:799px){.sc{grid-template-columns:1fr}.sc .cover{order:0}.sc .w{padding-top:26px}.sc h2{font-size:clamp(44px,13vw,84px)}}
+.live.reel{position:relative;background:#eceeee}
+.live .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:clip;contain:strict}
+.live .sc{position:absolute;display:block;overflow:hidden;background:var(--c);transform-origin:50% 0;will-change:transform;backface-visibility:hidden}
+.live .in{position:absolute;background:var(--c);will-change:transform}
+.live .cover{display:none}
+.live .w{position:absolute;z-index:2;left:0;bottom:0;width:min(41vw,760px);height:100vh;height:100svh;padding:0 0 clamp(96px,13vh,150px) var(--p);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.live h2{max-width:36vw}.live .gone{pointer-events:none;opacity:0}.live .gone .ob{display:none}
+.live .ob{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+.live .bar{position:absolute;z-index:2;left:var(--p);top:calc(100vh - 62px);top:calc(100svh - 62px);display:flex;gap:clamp(16px,2vw,32px);font-size:.9em;line-height:1}
+.live .bar a{text-decoration:none;padding:8px 0;border-top:2px solid #0000}.live .bar a.at{border-color:currentColor;font-weight:640}.live .bar a:hover{text-decoration:underline;text-underline-offset:5px}
+.live .dv{position:absolute;z-index:3;left:0;top:0;perspective:1900px;transform-style:flat;pointer-events:none}
+.live .sl{position:absolute;transform-style:preserve-3d;will-change:transform}
+.live .sl>*{position:absolute;inset:0;border-radius:var(--r)}
+.live .ly{background:var(--b)}.live .fc{overflow:hidden;background:var(--b);padding:var(--z)}
+.live .gl{overflow:hidden;width:100%;height:100%;border-radius:calc(var(--r) - var(--z));position:relative;background:var(--b)}
+.live .st{will-change:transform}.live .st img{display:block;width:100%;object-fit:cover;object-position:0 0}
+.live .sl .ex{inset:auto;border-radius:0;background:color-mix(in oklab,var(--b),#fff 9%)}
+.live .sh{position:absolute;will-change:transform,opacity;border-radius:var(--r);background:#000;opacity:.3;filter:blur(16px)}
+.floor-check{background:conic-gradient(#efcdb9 25%,#f8e8da 0 50%,#efcdb9 0 75%,#f8e8da 0) 0 0/var(--q) var(--q)!important}
+
+.floor-glow{background:radial-gradient(52% 74% at 70% 52%,#4a2c12,#1a1009 55%,#070605)!important}.sc .w p{text-wrap:pretty}
+.nar .floor-glow{background:radial-gradient(110% 46% at 50% 36%,#4a2c12,#1a1009 55%,#070605)!important}
+.nar .w{width:100%;padding:0 var(--p) 26px;gap:8px}.nar .w .k{display:none}
+.nar .bar{top:20px;left:var(--p);right:var(--p);justify-content:space-between;gap:8px;font-size:15px}
+.nar h2{max-width:none;font-size:clamp(38px,11vw,84px)}.nar .w .t{font-size:14px;line-height:1.35}.nar .w p{font-size:16px;line-height:1.35}.nar .acts{gap:8px}.nar .acts a,.nar .acts button{padding:13px 16px;font-size:16px}
+.nar [data-n=before] .acts a,.nar [data-n=before] .acts button,.nar [data-n=tapewalk] .acts a,.nar [data-n=tapewalk] .acts button{padding:13px 12px;font-size:14.5px;letter-spacing:-.01em}
+@media(min-width:600px){.nar .w{padding-bottom:48px}.nar .w p{font-size:20px}.nar .w .t{font-size:17px}.nar .bar{font-size:18px;justify-content:flex-start;gap:32px}}
