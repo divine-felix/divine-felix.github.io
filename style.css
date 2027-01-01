@@ -54,7 +54,7 @@ section>header,.lead .w,.g,.g .full,.pg,.how ol{grid-template-columns:1fr}.lead 
 .live .cover{display:none}
 .live .w{position:absolute;z-index:2;left:0;bottom:0;width:min(41vw,760px);height:100vh;height:100svh;padding:0 0 clamp(96px,13vh,150px) var(--p);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
 .live h2{max-width:36vw}.live .gone{pointer-events:none;opacity:0}.live .gone .ob{display:none}
-.live .ob{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+.live .ob{opacity:0;transition:opacity .35s;position:absolute;left:0;top:0;max-width:none;will-change:transform}
 .live .bar{position:absolute;z-index:2;left:var(--p);top:calc(100vh - 62px);top:calc(100svh - 62px);display:flex;gap:clamp(16px,2vw,32px);font-size:.9em;line-height:1}
 .live .bar a{text-decoration:none;padding:8px 0;border-top:2px solid #0000}.live .bar a.at{border-color:currentColor;font-weight:640}.live .bar a:hover{text-decoration:underline;text-underline-offset:5px}
 .live .dv{position:absolute;z-index:3;left:0;top:0;perspective:1900px;transform-style:flat;pointer-events:none}
@@ -89,3 +89,6 @@ section>header,.lead .w,.g,.g .full,.pg,.how ol{grid-template-columns:1fr}.lead 
 .fn{font-size:.86em;margin-top:clamp(14px,2vh,20px)}.fn a{text-underline-offset:4px}
 @media(max-width:799px){.film{padding:56px 0 44px}.fh{grid-template-columns:1fr;padding:0 var(--p)}.fh h2{font-size:clamp(44px,13vw,84px);white-space:normal}.fb{font-size:clamp(15px,3.9vw,26px)}.fw{width:100%}.ff{margin:0 8px}.fn{padding:0 var(--p)}}
 @media(prefers-reduced-motion:reduce){.fb{transition:none}}
+
+.live .ob.ok{opacity:1}
+.live .st img.soft{filter:blur(min(1vw,14px))}
