@@ -1,0 +1,20 @@
+import{$,el,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js';
+const PARTS=[['Distributor',7686,'#dfe8e1'],['Costs',7740,'#b9cfc1'],['The artists',25494,'#ffc4dc'],['The label',21661,'#ffffff']],SUM=PARTS.reduce((s,x)=>s+x[1],0),$$=n=>'$'+Math.round(n).toLocaleString('en-US');
+export function halvesStory(root,svg){stage(root,S=>{const st=S.st,say={};for(const e of root.querySelectorAll('.say'))say[e.dataset.k]=words(e);
+ // the record: its real grooves, drawn once and only redrawn while they drift
+ const COL={'s-loop':'#12a578','s-hum':'#ec5a22','s-vidi':'#8a76f5','s-crate':'#c98f00','s-shops':'#2b88dc','s-own':'#e0559a'},src=el(`<div>${svg}</div>`),RI=[...src.querySelectorAll('.ring')].map(g=>[...g.querySelectorAll('path')].map(e=>[new Path2D(e.getAttribute('d')),COL[(e.getAttribute('class')||'').split(' ')[0]]||0]));
+ const cv=el('<canvas class="rcv"></canvas>',st),c=cv.getContext('2d'),of=document.createElement('canvas'),o=of.getContext('2d');let F=1,key='',hat;S.size=()=>{F=Math.min(1.6,devicePixelRatio||1);cv.width=S.W*F;cv.height=S.H*F;key=''};
+ const press=(big,tw)=>{const k=Math.round(big)+'|'+tw.toFixed(3);if(k===key)return;key=k;const n=Math.ceil(big*F);if(of.width!==n){of.width=of.height=n;hat=0}const s=n/492;o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,n,n);o.setTransform(s,0,0,s,n/2,n/2);if(!hat){const t=document.createElement('canvas');t.width=t.height=56;const x=t.getContext('2d');x.fillStyle='#10241c';x.fillRect(0,0,27,56);hat=o.createPattern(t,'repeat');hat.setTransform(new DOMMatrix().rotate(45).scale(1/8))}const disc=(r,f)=>{o.fillStyle=f;o.beginPath();o.arc(0,0,r,0,7);o.fill()};disc(245,'#10241c');RI.forEach((r,i)=>{o.save();o.rotate((i-11)*tw*2.6*Math.PI/180);for(const[d,f]of r){o.fillStyle=f||hat;o.fill(d)}o.restore()});disc(79,'#c4e3bd');disc(6.2,'#10241c')};
+ const arm=$('.arm',root),num=$('.num',root);const bl=PARTS.map(([t,n,c])=>el(`<div class="part" style="background:${c}"><span>${t}</span><b></b></div>`,st));st.append(arm,num);for(const e of root.querySelectorAll('.say'))st.append(e);
+ return(p,dt,now,max)=>{const{W,H,wide}=S;const up=out5(seg(p,-.72,.1)),op=io(seg(p,.92,1.36)),big=Math.min(W*(wide?.62:1.15),H*(wide?1.02:.72)),spin=p*64+now*5;
+  // it spins, its grooves drift apart, and it comes in two
+  const tw=bell(seg(p,.30,1.06))*.9;press(big,tw);
+  const ris=io(seg(p,.30,.66)),cy=H*(L(wide?.95:.80,.56,ris))+(1-up)*H*.7,sh0=io(seg(p,1.38,1.74)),gap=op*H*(wide?.34:.30),sc=L(1,wide?.92:.8,op);c.setTransform(F,0,0,F,0,0);c.clearRect(0,0,W,H);const half=k=>{const s=big*sc,R=s/2;c.save();c.translate(W/2+k*op*W*(wide?.03:.02),cy+k*gap+(k<0?-sh0*H*.45:sh0*H*(wide?.05:.30)));if(op>0){c.beginPath();c.rect(-R-2,k<0?-R-2:0,s+4,R+2);c.clip()}c.rotate(spin*Math.PI/180);c.drawImage(of,-R,-R,s,s);c.restore()};if(up>0){half(-1);if(op>0)half(1)}
+  const nd=io(seg(p,.02,.34))*(1-io(seg(p,.80,.94)));arm.style.height=big*.62+'px';T(arm,W/2+big*.56,cy-big*.20,1,L(-38,-2+3*Math.sin(now*.7),nd),nd>0?seg(nd,0,.2):0);
+  say.a(seg(p,-.5,.06),seg(p,.34,.6));
+  // the money in the middle, then who gets it
+  const a=out(seg(p,1.06,1.24)),sh=io(seg(p,1.40,1.78)),bw=W*(wide?.84:.90),bh=H*(wide?.25+.10*sh:.24)*a,x0=(W-bw)/2;num.textContent=$$(SUM*out(seg(p,1.06,1.4)));T(num,W/2,H*.56,1-.1*sh,0,a*(1-seg(sh,0,.5)));let x=x0;const g=sh*Math.max(4,W*.006);
+  let y=0;PARTS.forEach(([t,n],i)=>{const e=bl[i],q=n/SUM,w=wide?L(bw/4,bw*q,sh)-g:bw,hh=wide?bh:(L(H*.24/4,H*.40*Math.max(q,.155)/1.06,sh)-g)*a,o=a>0?seg(p,1.34,1.5):0;e.style.width=w+'px';e.style.height=hh+'px';if(wide){T(e,x+(w+g)/2,H*(.56+.05*sh),1,0,o);x+=w+g}else{if(!i)y=H*L(.56,.60,sh)-L(H*.24,H*.42,sh)*a/2;T(e,W/2,y+hh/2,1,0,o);y+=hh+g*a}
+   const v=io(seg(p,1.56+i*.05,1.84+i*.05));e.lastChild.textContent=$$(n*v);e.lastChild.style.fontSize=(wide?Math.min(W*.034,H*.06,w*.168):Math.min(W*.085,hh*.5))+'px';e.firstChild.style.fontSize=(wide?Math.min(W*.0145,H*.026,w*.125):17)+'px';e.firstChild.style.opacity=e.lastChild.style.opacity=seg(v,0,.4)});
+  say.b(seg(p,1.44,1.86),0);
+ }})}

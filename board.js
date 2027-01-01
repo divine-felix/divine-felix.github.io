@@ -1,0 +1,21 @@
+import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js';
+// world places: name, x, y, width, and the art side by side
+const FR=[['Casa Sur, home',0,0,1368,'f-casa1'],['Casa Sur, patio',1500,0,1368,'f-casa2'],['Pulp!, home',3180,-260,1368,'f-pulp1'],['Pulp!, blood orange',3180,760,1368,'f-pulp2'],['Ramble, trail',1080,1160,560,'f-ramble1'],['Ramble, notes',1730,1160,560,'f-ramble2'],['Cadence, ready',-260,1160,560,'f-cad1'],['Cadence, riding',390,1160,560,'f-cad2'],['Hush, album',4780,-120,1368,'f-hush1'],['Hush, playing',4780,900,1368,'f-hush2']];
+export function boardStory(root){stage(root,S=>{const st=S.st,w=$('.world',root),say={};for(const e of root.querySelectorAll('.say'))say[e.dataset.k]=words(e);
+ const im=FR.map(f=>{const i=pic(f[4],'fra',w);f.h=f[3]*i.height/i.width;i.style.width=f[3]+'px';return i}),cv=$('.dots',root),c=cv.getContext('2d');S.size=()=>{const f=Math.min(2,devicePixelRatio||1);cv.width=S.W*f;cv.height=S.H*f;c.setTransform(f,0,0,f,0,0)};
+ const sel=$('.sel',root),cur=$('.cur',root),box=(a,b=a)=>{const A=FR[a],B=FR[b],x0=Math.min(A[1],B[1]),y0=Math.min(A[2],B[2]),x1=Math.max(A[1]+A[3],B[1]+B[3]),y1=Math.max(A[2]+A.h,B[2]+B.h);return[x0,y0,x1-x0,y1-y0]};
+ return(p,dt,now,max)=>{const{W,H,wide}=S;
+  // fly across: [when, frames to look at, how much of the room they fill]
+  const fit=(a,b,k,ox=0,oy=0)=>{const[x,y,ww,hh]=box(a,b),s=Math.min(W*k/ww,H*k*(wide?1:.9)/hh);return[x+ww/2-ox*W/s,y+hh/2-oy*H/s,s]};
+  const full=(a)=>{const[x,y,ww,hh]=box(a),s=Math.max(W/ww,H/hh)*(wide?1.02:1.13);return[x+(wide?ww/2:W/s/2),wide?y+hh/2:y+hh-H/2/s,s]};
+  const ty=wide?.03:-.02,K=[[-.6,full(0)],[.12,full(0)],[.50,fit(0,0,.70,0,ty)],[.66,fit(0,0,.70,0,ty)],[1.0,fit(6,7,wide?.74:.80,wide?.14:0,ty)],[1.18,fit(6,7,wide?.74:.80,wide?.14:0,ty)],[1.44,fit(4,5,wide?.74:.80,wide?-.14:0,ty)],[1.60,fit(4,5,wide?.74:.80,wide?-.14:0,ty)],[1.92,fit(2,2,.70,0,ty)],[2.06,fit(2,2,.70,0,ty)],[2.36,fit(8,8,.70,0,ty)],[2.50,fit(8,8,.70,0,ty)],[2.92,(()=>{const s=wide?Math.min(W*.91/6408,H*.54/2640):H*.40/2640;return[2944,1058-(wide?.215:.08)*H/s,s]})()]];
+  let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const k=io(seg(p,K[i][0],K[i+1][0])),a=K[i][1],b=K[i+1][1];
+  // zoom out a little on the way, like a hand on a trackpad
+  const ls=Math.log(a[2])*(1-k)+Math.log(b[2])*k-Math.sin(Math.PI*k)*(i>1&&i<11?.34:0),s=Math.exp(ls),cx=L(a[0],b[0],k),cy=L(a[1],b[1],k);const PX=x=>W/2+(x-cx)*s,PY=y=>H/2+(y-cy)*s;
+  im.forEach((e,n)=>{const f=FR[n],x=PX(f[1]),y=PY(f[2]),v=x<W+40&&y<H+40&&x+f[3]*s>-40&&y+f.h*s>-40;vis(e,v);if(v)e.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)})`});
+  // the board's dots and the names, drawn under the designs
+  c.clearRect(0,0,W,H);const t=seg(p,.16,.34);if(t>0){let g=48*s;while(g<15)g*=2;while(g>46)g/=2;const r=1.1;c.fillStyle='#00000028';for(let x=((W/2-cx*s)%g+g)%g;x<W;x+=g)for(let y=((H/2-cy*s)%g+g)%g;y<H;y+=g)c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=t;c.font='500 14px InterS,Arial';c.fillStyle='#3c4046';c.textBaseline='alphabetic';FR.forEach(f=>{const x=PX(f[1]),y=PY(f[2]),w_=f[3]*s;if(x<W&&x+w_>0&&y>0&&y<H+20){if(c.measureText(f[0]).width<w_+2)c.fillText(f[0],x,y-8);c.fillStyle='#0000001f';c.fillRect(x-1,y-1,w_+2,f.h*s+2);c.fillStyle='#3c4046'}});c.globalAlpha=1}
+  // the box that picks each design, and the pointer that draws it
+  const SE=[[.34,0,0,.74],[.94,6,7,1.24],[1.40,4,5,1.66],[1.88,2,2,2.12],[2.32,8,8,2.58]];let on=0;for(const[t0,x,y,t1]of SE){const d=io(seg(p,t0,t0+.18)),o=1-seg(p,t1,t1+.05);if(d>0&&o>0){on=o;const[X,Y,ww,hh]=box(x,y),sx=W/2+(X-cx)*s-7,sy=H/2+(Y-cy)*s-7,sw=(ww*s+14)*d,sh=(hh*s+14)*d;sel.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;sel.style.width=sw.toFixed(1)+'px';sel.style.height=sh.toFixed(1)+'px';sel.style.opacity=o;const lb=`${Math.round(ww*d)} × ${Math.round(hh*d)}`;if(sel.dataset.l!==lb)sel.dataset.l=lb;T(cur,sx+sw+cur.offsetWidth/2-4,sy+sh+14,1,0,o)}}if(!on){sel.style.opacity=0;T(cur,0,0,1,0,0)}
+  [['c',.46,.62],['d',.98,1.18],['e',1.44,1.62],['f',1.90,2.08],['g',2.34,2.52]].forEach(([n,x,y])=>say[n](seg(p,x,x+.16),seg(p,y+.04,y+.14)));say.z(seg(p,2.72,3.0),0);root.classList.toggle('out',p>.24);
+ }})}
