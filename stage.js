@@ -28,6 +28,8 @@ export class Stage{
  size(w,h,k){this.w=w;this.h=h;this.k=k;const W=Math.round(w*k),H=Math.round(h*k);if(this.cv.width!=W||this.cv.height!=H){this.cv.width=W;this.cv.height=H}this.W=W;this.H=H;this.g.viewport(0,0,W,H)}
  prog(n){if(this.pr[n])return this.pr[n];const g=this.g,[v,f]=this.d.sh[n],p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);g.attachShader(p,o);p['s'+t]=o}g.linkProgram(p);return this.pr[n]={p,ready:0}}
  warm(names){const e=this.g.getExtension('KHR_parallel_shader_compile');for(const n of names)this.prog(n);return e}
+ // The first picture a program draws is the slow one, so each is drawn once, one dot big, before anyone needs it
+ prime(o){const g=this.g,q=this.d.looks[o.look],mo=MO.indexOf(q.motion),n=mo==6?'dust6':mo==5?'glass5':'lines'+mo;this.done||={};if(this.done[o.look])return true;const e=this.ext||=g.getExtension('KHR_parallel_shader_compile');for(const z of mo==4?[n,'field4']:[n]){const p=this.prog(z).p;if(e&&!g.getProgramParameter(p,e.COMPLETION_STATUS_KHR))return false}this.done[o.look]=1;this.draw({...o,x0:0,x1:1/this.k,nokeys:1});return true}
  use(n){const g=this.g,o=this.prog(n),p=o.p;if(!o.ready){if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(n+': '+g.getProgramInfoLog(p)+g.getShaderInfoLog(p['s'+g.VERTEX_SHADER])+g.getShaderInfoLog(p['s'+g.FRAGMENT_SHADER]));
    [['UB',0],['LB',1],['PB',2]].forEach(([b,i])=>{const j=g.getUniformBlockIndex(p,b);if(j!=g.INVALID_INDEX)g.uniformBlockBinding(p,j,i)});g.useProgram(p);for(const[s,i]of[['names',0],['rows_',1]]){const u=g.getUniformLocation(p,s);if(u)g.uniform1i(u,i)}o.size=g.getUniformLocation(p,'size');o.ready=1}
   g.useProgram(p);return o}
@@ -48,5 +50,18 @@ export class Stage{
   if(above>40&&!o.bare){part(0,above+20);if(mo==4){this.use('field4');light();g.drawArrays(g.TRIANGLES,0,3)}
    const p=this.use(mo==6?'dust6':mo==5?'glass5':'lines'+mo);mo==3?over():light();let sz,vc,ic;if(mo==6){sz=[Math.min(230,Math.max(110,(wide+2*o.out)/8|0)),62];vc=4;ic=sz[0]*sz[1]}else if(mo==5){sz=[240,18];vc=482;ic=54}else{const t={0:[40,K.nw*12,K.nw],1:[200,59,0],2:[72,190,0],3:[260,72,0],4:[14,1100,0],7:[18,K.nw*9,0]}[mo];sz=t;vc=(t[0]+1)*2;ic=t[1]+t[2];if(mo==3){g.activeTexture(g.TEXTURE1);g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texSubImage2D(g.TEXTURE_2D,0,0,0,150,72,g.RG,g.FLOAT,m.echo)}}
    if(p.size)g.uniform2f(p.size,sz[0],sz[1]);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,vc,ic)}
-  part(above-60,this.h);this.use('piano0');over();g.drawArrays(g.TRIANGLES,0,3);g.disable(g.SCISSOR_TEST);return K}
+  if(!o.nokeys)this.piano(o,K,above,X0,X1);g.disable(g.SCISSOR_TEST);return K}
+ // The keys cost four times the light, and mostly stand still. So they are painted once, kept, and only the ones that move are painted again.
+ piano(o,K,above,X0,X1){const g=this.g,k=this.k,m=o.m,top=Math.max(0,Math.floor((above-60)*k)),hgt=Math.max(1,this.H-top);
+  const id=[o.look,this.W,this.H,top,o.tall,o.off,o.oct,o.out,o.split,o.labels].join();let c=(this.kept||=[]).find(x=>x.id==id);
+  const now=new Float32Array(384);now.set(m.press,0);now.set(m.shine,128);now.set(m.level,256);const R=Math.min(4.2*K.unit,K.unit*.6+115),bits=[];
+  if(!c){c=this.kept.find(x=>x.look==o.look&&x.w==this.W)||(this.kept.length>1?this.kept.sort((a,b)=>a.at-b.at)[0]:null);if(!c){c={tx:g.createTexture(),fb:g.createFramebuffer()};this.kept.push(c)}
+   g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,c.tx);if(c.w!=this.W||c.h!=hgt){g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,this.W,hgt,0,g.RGBA,g.UNSIGNED_BYTE,null);for(const q of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,q,g.NEAREST);for(const q of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);g.bindFramebuffer(g.FRAMEBUFFER,c.fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,c.tx,0)}
+   c.id=id;c.look=o.look;c.w=this.W;c.h=hgt;bits.push([0,this.w])}
+  else for(let n=K.low;n<=K.high;n++)if(Math.abs(now[n]-c.seen[n])>.004||Math.abs(now[n+128]-c.seen[n+128])>.006||Math.abs(now[n+256]-c.seen[n+256])>.008||(now[n+256]==0)!=(c.seen[n+256]==0)){const x=K.x(n)+(o.out||0),z=bits.at(-1);z&&x-R<=z[1]?z[1]=Math.max(z[1],x+R):bits.push([x-R,x+R])}
+  c.at=performance.now();
+  if(bits.length){c.seen||=new Float32Array(384);for(let n=K.low;n<=K.high;n++)for(const q of[0,128,256])c.seen[n+q]=now[n+q];
+   g.bindFramebuffer(g.FRAMEBUFFER,c.fb);g.viewport(0,0,this.W,this.H);g.disable(g.BLEND);this.use('piano0');for(const[x,y]of bits){const a=Math.max(0,Math.floor(x*k)),b=Math.min(this.W,Math.ceil(y*k));if(b>a){g.scissor(a,0,b-a,hgt);g.drawArrays(g.TRIANGLES,0,3)}}g.bindFramebuffer(g.FRAMEBUFFER,null);g.enable(g.BLEND);this.drawn=(this.drawn||0)+1}
+  if(!this.copy){const p=this.copy=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}'],[g.FRAGMENT_SHADER,'#version 300 es\nprecision mediump float;uniform mediump sampler2D t;out vec4 o;void main(){o=texelFetch(t,ivec2(gl_FragCoord.xy),0);}']]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);g.attachShader(p,h)}g.linkProgram(p);g.useProgram(p);g.uniform1i(g.getUniformLocation(p,'t'),2)}
+  g.useProgram(this.copy);g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,c.tx);g.scissor(X0,0,X1-X0,hgt);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.drawArrays(g.TRIANGLES,0,3)}
 }
