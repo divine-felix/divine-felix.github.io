@@ -1,4 +1,4 @@
-import{hush}from'./film.js';
+import{hush}from'./film.js?v=12';
 export const cl=x=>x<0?0:x>1?1:x,seg=(p,a,b)=>cl((p-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,out=t=>1-(1-t)**3,out5=t=>1-(1-t)**5,inn=t=>t*t*t,back=t=>1+2.2*(t-1)**3+1.2*(t-1)**2,bell=t=>Math.sin(Math.PI*cl(t));
 // One smoothed scroll for a section: the page scrolls as it always does, the picture glides after it.
 // People who ask for less motion get a row of finished pictures instead: each one stands still until the next.

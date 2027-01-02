@@ -1,4 +1,4 @@
-import{Stage,Movement,Keys,name}from'./stage.js';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js';import{film,ready}from'./film.js';
+import{Stage,Movement,Keys,name}from'./stage.js?v=12';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=12';import{film,ready}from'./film.js?v=12';
 const $=(s,e=document)=>e.querySelector(s),css=(v,a=1)=>`rgba(${v>>16&255},${v>>8&255},${v&255},${a})`,mix=(a,b,t)=>[16,8,0].reduce((o,s)=>o|Math.round(L(a>>s&255,b>>s&255,t))<<s,0);
 const FM=[41,48,56,60,63,67],F9=[41,48,57,60,63,67],BB=[46,53,56,60,62,67];
 const ROOMS=['prism','stardust','loom','original','halo','echo','fibre','corona'],FACE={round:'300 1em Mus,Avn',wide:'300 .8em Mus,Mona',opera:'400 1em Mus,Did',narrow:'600 1.1em Mus,Arc',rounded:'500 .92em Mus,Nun',drawn:'400 .95em Mus,Jos',plain:'300 .96em Mus,Host'};
@@ -90,5 +90,5 @@ export function chordStory(root,D){const st=$('.st',root),cv=$('.gl',root),fx=$(
  };
  const sh=$('.sh',root),cp=$('.cp',root),E_fr=$('.fr',root),skip=$('.skip',root)||document.createElement('a');document.fonts.ready.then(()=>{const m_=E.cn.children[0];m_.style.width='';E.cn._w=m_.getBoundingClientRect().width||80});
  S.warm(['glass5','piano0']);const idle=window.requestIdleCallback||(f=>setTimeout(f,300));idle(()=>S.warm(['lines0','lines1','lines2','lines3','lines4','field4','lines7','dust6']));
- $('button',E_fr).onclick=()=>{const v=document.createElement('video');v.poster=$('img',E_fr).currentSrc;E_fr.replaceChildren(v);film(v,'chord-hands',E_fr)};new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ready();o.disconnect()}}).observe(E_fr);
+ $('button',E_fr).onclick=()=>{const v=document.createElement('video');v.poster=$('img',E_fr).currentSrc;E_fr.replaceChildren(v);film(v,'chord-hands',E_fr)};
  glide(root,frame);window.chordFrame=frame}

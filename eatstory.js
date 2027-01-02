@@ -1,7 +1,8 @@
-import{food}from'./foods.js';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js';
+import{pic,arm}from'./kit.js?v=12';
+import{food}from'./foods.js?v=12';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=12';
 const $=(s,e=document)=>e.querySelector(s);
 export function eatStory(root){const st=$('.st',root),ph=$('.ph',root),scr=$('.scr',root),fl=$('.foods',root),huge=$('.huge',root),rooms=$('.rooms',root),ln={};for(const e of root.querySelectorAll('.line'))ln[e.dataset.k]=e;
- const im=['fridge','supper','list','money'].map(n=>{const i=new Image;i.src=`e/${n}.webp`;i.alt='';i.decode?.().catch(()=>{});scr.append(i);return i});
+ const im=['fridge','supper','list','money'].map(n=>{return pic('e/'+n,'',scr)});
  // where each thing stands on the real screen, in parts of its width and height
  const Ws=.1985,sx=[64,161.5,258.5,356].map(x=>x/420),s1=551/909,s2=718/909,SHELF=[['Berries',0,s1],['Spinach',1,s1],['Cooked rice',2,s1],['Chicken',3,s1],['Tomatoes',0,s2],['Feta',1,s2],['Milk',2,s2],['Yoghurt',3,s2]];
  const patch=(i,x,y,w,h)=>{const d=document.createElement('div');d.className='pt';d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%`;d._i=i;scr.append(d);return d};
@@ -47,4 +48,4 @@ export function eatStory(root){const st=$('.st',root),ph=$('.ph',root),scr=$('.s
   ln.d.style.color='#fff';const q=out(seg(p,5.8,6.45));$('.n1',root).textContent='$'+(52.2*q).toFixed(2);$('.n2',root).textContent='$'+(9.3*q).toFixed(2);
   // the real chart's bars, as big as the room
   if(p>5.2){bc.clearRect(0,0,W,H);const g=[69,133,148,156],b=[29,20,22,22],base=H*.78;for(let i=0;i<4;i++){const t=out5(seg(p,5.5+i*.08,6.2+i*.08)),x=W*(.045+i*.245),w=W*.175;bc.fillStyle='#1b6340';bc.beginPath();bc.roundRect(x,base-g[i]/156*H*.66*t,w,g[i]/156*H*.66*t,[14,14,0,0]);bc.fill();bc.fillStyle='#8f2a1f';bc.beginPath();bc.roundRect(x,base+3,w,b[i]/156*H*.66*t,[0,0,14,14]);bc.fill()}}
- };glide(root,frame)}
+ };arm(root);glide(root,frame)}
