@@ -1,4 +1,4 @@
-import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=12';
+import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=13';
 export function beforeStory(root){stage(root,S=>{const st=S.st,say={};for(const e of root.querySelectorAll('.say'))say[e.dataset.k]=words(e);
  const clock=$('.clock',root),sun=$('.sun',root),dawn=$('.dawn',root),day=$('.day',root),th=$('.thread',root),tc=th.getContext('2d');
  const mk=c=>el(`<div class="sheet ${c}"></div>`,st),W0=mk('wh'),Y0=mk('ye'),P0=mk('pk');pic('b-white','',W0);pic('b-canary','',Y0);pic('b-pink','',P0);

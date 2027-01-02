@@ -1,4 +1,4 @@
-import{$,el,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=12';
+import{$,el,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=13';
 const PARTS=[['Distributor',7686,'#dfe8e1'],['Costs',7740,'#b9cfc1'],['The artists',25494,'#ffc4dc'],['The label',21661,'#ffffff']],SUM=PARTS.reduce((s,x)=>s+x[1],0),$$=n=>'$'+Math.round(n).toLocaleString('en-US');
 export function halvesStory(root,svg){stage(root,S=>{const st=S.st,say={};for(const e of root.querySelectorAll('.say'))say[e.dataset.k]=words(e);
  // the record: its real grooves, drawn once and only redrawn while they drift

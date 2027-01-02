@@ -1,4 +1,4 @@
-import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=12';import{busy}from'./film.js?v=12';export{cl,seg,L,io,out,out5,inn,back,bell,glide};
+import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=13';import{busy}from'./film.js?v=13';export{cl,seg,L,io,out,out5,inn,back,bell,glide};
 export const $=(s,e=document)=>e.querySelector(s);let ART;export const setArt=a=>ART=a;
 export const el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h.trim();const e=t.content.firstChild;p?.append(e);return e};
 // Pictures come in sets, one set to a scene. A set is fetched together, decoded, and shown in one go.

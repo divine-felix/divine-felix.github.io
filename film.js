@@ -9,8 +9,8 @@ const SET={maxBufferLength:50,maxMaxBufferLength:160,maxBufferSize:90e6,backBuff
 const ahead=v=>{const t=v.currentTime;for(let i=0;i<v.buffered.length;i++)if(v.buffered.start(i)<=t+.25&&v.buffered.end(i)>t)return v.buffered.end(i)-t;return 0};
 // film(old video element, name, box): gives back the video that plays, which may be one that was made ready before
 export async function film(v,name,box=v.parentNode){
- stop(v);const pre=first.get(name);let made=null;if(pre){first.delete(name);made=pre._hls;pre._hls=null;pre.poster=v.poster;v.replaceWith(pre);pre.className=v.className;v=pre}const wait=document.createElement('span');wait.className='fw';wait.setAttribute('role','status');wait.innerHTML='<i></i><b>Loading the film</b>';box.append(wait);box.classList.add('waits');
- const show=on=>box.classList.toggle('waits',on);let dead=false,gate=0,want=true;v._end=()=>{dead=true;clearInterval(gate);v._hls?.destroy();v._hls=null;wait.remove();box.classList.remove('waits');if(playing==v)playing=null};
+ stop(v);const pre=first.get(name);let made=null;if(pre){first.delete(name);made=pre._hls;pre._hls=null;pre.poster=v.poster;v.replaceWith(pre);pre.className=v.className;v=pre}const wait=document.createElement('span');wait.className='fw';wait.setAttribute('role','status');wait.innerHTML='<i></i><b>Loading the film</b>';box.append(wait);
+ let sign=0;const show=on=>{clearTimeout(sign);if(on)sign=setTimeout(()=>box.classList.add('waits'),pre?420:120);else box.classList.remove('waits')};let dead=false,gate=0,want=true;v._end=()=>{dead=true;clearTimeout(sign);clearInterval(gate);v._hls?.destroy();v._hls=null;wait.remove();box.classList.remove('waits');if(playing==v)playing=null};
  v.playsInline=true;v.controls=true;v.preload='auto';
  const on=(e,f)=>v.addEventListener(e,f);if(!v._on){v._on=1;on('play',()=>playing=v);on('pause',()=>{if(playing==v&&!v._hold)playing=null});on('ended',()=>playing=null)}
  // Enough is stored before it starts, and after any gap, so it never plays and stops, plays and stops

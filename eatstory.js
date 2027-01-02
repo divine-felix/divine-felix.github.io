@@ -1,5 +1,5 @@
-import{pic,arm}from'./kit.js?v=12';
-import{food}from'./foods.js?v=12';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=12';
+import{pic,arm}from'./kit.js?v=13';
+import{food}from'./foods.js?v=13';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=13';
 const $=(s,e=document)=>e.querySelector(s);
 export function eatStory(root){const st=$('.st',root),ph=$('.ph',root),scr=$('.scr',root),fl=$('.foods',root),huge=$('.huge',root),rooms=$('.rooms',root),ln={};for(const e of root.querySelectorAll('.line'))ln[e.dataset.k]=e;
  const im=['fridge','supper','list','money'].map(n=>{return pic('e/'+n,'',scr)});

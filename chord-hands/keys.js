@@ -1,0 +1,12 @@
+// Mouse, finger and the computer's own keys, all playing the same piano
+import{press,release,fetchNotes,wake}from'./sound.js?v=13';
+const MAP='awsedftgyhujkolp;',BLK=[0,1,0,1,0,0,1,0,1,0,1,0];
+export function playable(st,geo,o={}){const held=new Map(),set=new Set();let oct=0,on=false,idle=window.requestIdleCallback||(f=>setTimeout(f,900));
+ const sync=()=>{set.clear();for(const n of held.values())set.add(n);o.change?.(set)},down=(id,n,v)=>{const was=held.get(id);if(was===n)return;if(was!=null&&![...held].some(([k,m])=>k!==id&&m===was))release(was);if(n==null)held.delete(id);else{held.set(id,n);press(n,v)}sync()};
+ const at=e=>{const r=st.getBoundingClientRect(),{K,top,tall}=geo(),x=e.clientX-r.left,y=e.clientY-r.top-top;if(y<0||y>tall+12||x<0||x>r.width)return null;if(y<tall*.62)for(let n=K.low;n<=K.high;n++)if(BLK[n%12]&&Math.abs(x-K.x(n))<K.unit*.3)return n;let best=null,d=1e9;for(let n=K.low;n<=K.high;n++)if(!BLK[n%12]){const q=Math.abs(x-K.x(n));if(q<d){d=q;best=n}}return best},vel=e=>{const r=st.getBoundingClientRect(),{top,tall}=geo();return .5+.5*Math.min(1,Math.max(0,(e.clientY-r.top-top)/tall))};
+ new IntersectionObserver(([e])=>{on=e.isIntersecting&&e.intersectionRatio>.3;if(on)idle(()=>fetchNotes());else{for(const k of[...held.keys()])down(k,null)}},{threshold:[0,.35,.7]}).observe(st);
+ st.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('a,button,video'))return;const n=o.off?.()?null:at(e);if(n==null)return;e.pointerType!='touch'&&e.preventDefault();wake();down(e.pointerId,n,vel(e))});
+ st.addEventListener('pointermove',e=>{if(held.has(e.pointerId)){const n=at(e);down(e.pointerId,n,vel(e));if(n==null)held.delete(e.pointerId)}else if(e.pointerType=='mouse')st.style.cursor=!o.off?.()&&!e.target.closest('a,button,video')&&at(e)!=null?'pointer':''});
+ for(const t of['pointerup','pointercancel'])addEventListener(t,e=>held.has(e.pointerId)&&down(e.pointerId,null));
+ addEventListener('keydown',e=>{if(!on||e.metaKey||e.ctrlKey||e.altKey||o.off?.()||/INPUT|TEXTAREA|VIDEO/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k=='z'||k=='x'){if(!e.repeat)oct=Math.max(-1,Math.min(1,oct+(k=='x'?1:-1)));return}const i=MAP.indexOf(k);if(i<0||e.key.length>1)return;if(!e.repeat)down('k'+k,60+12*oct+i-(geo().K.high<77?12:0),.8)});
+ addEventListener('keyup',e=>down('k'+e.key.toLowerCase(),null));addEventListener('blur',()=>{for(const k of[...held.keys()])down(k,null)});return set}

@@ -1,4 +1,4 @@
-import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=12';
+import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=13';
 // world places: name, x, y, width, and the art side by side
 const FR=[['Casa Sur, home',0,0,1368,'f-casa1'],['Casa Sur, patio',1500,0,1368,'f-casa2'],['Pulp!, home',3180,-260,1368,'f-pulp1'],['Pulp!, blood orange',3180,760,1368,'f-pulp2'],['Ramble, trail',1080,1160,560,'f-ramble1'],['Ramble, notes',1730,1160,560,'f-ramble2'],['Cadence, ready',-260,1160,560,'f-cad1'],['Cadence, riding',390,1160,560,'f-cad2'],['Hush, album',4780,-120,1368,'f-hush1'],['Hush, playing',4780,900,1368,'f-hush2']];
 export function boardStory(root){stage(root,S=>{const st=S.st,w=$('.world',root),say={};for(const e of root.querySelectorAll('.say'))say[e.dataset.k]=words(e);
