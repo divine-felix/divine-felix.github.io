@@ -1,5 +1,5 @@
 // Mouse, finger and the computer's own keys, all playing the same piano
-import{press,release,fetchNotes,wake}from'./sound.js?v=13';
+import{press,release,fetchNotes,wake}from'./sound.js?v=14';
 const MAP='awsedftgyhujkolp;',BLK=[0,1,0,1,0,0,1,0,1,0,1,0];
 export function playable(st,geo,o={}){const held=new Map(),set=new Set();let oct=0,on=false,idle=window.requestIdleCallback||(f=>setTimeout(f,900));
  const sync=()=>{set.clear();for(const n of held.values())set.add(n);o.change?.(set)},down=(id,n,v)=>{const was=held.get(id);if(was===n)return;if(was!=null&&![...held].some(([k,m])=>k!==id&&m===was))release(was);if(n==null)held.delete(id);else{held.set(id,n);press(n,v)}sync()};

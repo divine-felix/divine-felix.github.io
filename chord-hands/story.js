@@ -1,4 +1,4 @@
-import{Stage,Movement,Keys,name}from'../stage.js?v=13';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'../lib.js?v=13';import{film,ready}from'../film.js?v=13';
+import{Stage,Movement,Keys,name}from'../stage.js?v=14';import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'../lib.js?v=14';import{film,ready}from'../film.js?v=14';
 const $=(s,e=document)=>e.querySelector(s),css=(v,a=1)=>`rgba(${v>>16&255},${v>>8&255},${v&255},${a})`,mix=(a,b,t)=>[16,8,0].reduce((o,s)=>o|Math.round(L(a>>s&255,b>>s&255,t))<<s,0);
 const FM=[41,48,56,60,63,67],F9=[41,48,57,60,63,67],BB=[46,53,56,60,62,67];
 const ROOMS=['prism','stardust','loom','original','halo','echo','fibre','corona'],FACE={round:'300 1em Mus,Avn',wide:'300 .8em Mus,Mona',opera:'400 1em Mus,Did',narrow:'600 1.1em Mus,Arc',rounded:'500 .92em Mus,Nun',drawn:'400 .95em Mus,Jos',plain:'300 .96em Mus,Host'};

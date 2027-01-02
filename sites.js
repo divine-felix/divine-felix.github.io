@@ -1,4 +1,4 @@
-import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=13';
+import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=14';
 const LEN=1.16;
 export function sitesStory(root){stage(root,S=>{const st=S.st,ly=[...root.querySelectorAll('.ly')],tx=ly.map(e=>words($('.wt',e))),idx=[...root.querySelectorAll('.idx a')];const A=n=>$('.art',ly[n]);const cx=c=>{const e=el('<canvas class="cv"></canvas>',c);return[e,e.getContext('2d')]};
  // 1 the car

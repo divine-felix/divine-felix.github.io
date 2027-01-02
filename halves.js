@@ -1,4 +1,4 @@
-import{$,el,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=13';
+import{$,el,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=14';
 const PARTS=[['Distributor',7686,'#dfe8e1'],['Costs',7740,'#b9cfc1'],['The artists',25494,'#ffc4dc'],['The label',21661,'#ffffff']],SUM=PARTS.reduce((s,x)=>s+x[1],0),$$=n=>'$'+Math.round(n).toLocaleString('en-US');
 export function halvesStory(root,svg){stage(root,S=>{const st=S.st,say={};for(const e of root.querySelectorAll('.say'))say[e.dataset.k]=words(e);
  // the record: its real grooves, drawn once and only redrawn while they drift
@@ -13,7 +13,7 @@ export function halvesStory(root,svg){stage(root,S=>{const st=S.st,say={};for(co
   const nd=io(seg(p,.02,.34))*(1-io(seg(p,.80,.94)));arm.style.height=big*.62+'px';T(arm,W/2+big*.56,cy-big*.20,1,L(-38,-2+3*Math.sin(now*.7),nd),nd>0?seg(nd,0,.2):0);
   say.a(seg(p,-.5,.06),seg(p,.34,.6));
   // the money in the middle, then who gets it
-  const a=out(seg(p,1.06,1.24)),sh=io(seg(p,1.40,1.78)),bw=W*(wide?.84:.90),bh=H*(wide?.25+.10*sh:.24)*a,x0=(W-bw)/2;num.textContent=$$(SUM*out(seg(p,1.06,1.4)));T(num,W/2,H*.56,1-.1*sh,0,a*(1-seg(sh,0,.5)));let x=x0;const g=sh*Math.max(4,W*.006);
+  const a=out(seg(p,1.06,1.24)),sh=io(seg(p,1.40,1.78)),bw=W*(wide?.84:.90),bh=H*(wide?.25+.10*sh:.24)*a,x0=(W-bw)/2;num.textContent=$$(SUM*out(seg(p,1.06,1.31)));T(num,W/2,H*.56,1-.1*sh,0,a*(1-seg(sh,0,.5)));let x=x0;const g=sh*Math.max(4,W*.006);
   let y=0;PARTS.forEach(([t,n],i)=>{const e=bl[i],q=n/SUM,w=wide?L(bw/4,bw*q,sh)-g:bw,hh=wide?bh:(L(H*.24/4,H*.40*Math.max(q,.155)/1.06,sh)-g)*a,o=a>0?seg(p,1.34,1.5):0;e.style.width=w+'px';e.style.height=hh+'px';if(wide){T(e,x+(w+g)/2,H*(.56+.05*sh),1,0,o);x+=w+g}else{if(!i)y=H*L(.56,.60,sh)-L(H*.24,H*.42,sh)*a/2;T(e,W/2,y+hh/2,1,0,o);y+=hh+g*a}
    const v=io(seg(p,1.56+i*.05,1.84+i*.05));e.lastChild.textContent=$$(n*v);e.lastChild.style.fontSize=(wide?Math.min(W*.034,H*.06,w*.168):Math.min(W*.085,hh*.5))+'px';e.firstChild.style.fontSize=(wide?Math.min(W*.0145,H*.026,w*.125):17)+'px';e.firstChild.style.opacity=e.lastChild.style.opacity=seg(v,0,.4)});
   say.b(seg(p,1.44,1.86),0);

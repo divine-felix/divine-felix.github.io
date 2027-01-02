@@ -8,6 +8,9 @@
 .tw,.hv,.em{--ib:#10131c;--ii:#fff}.hv{--ib:#0f2e22}.em{--ib:#32112f;--ii:#ffe01b}
 @media(max-width:900px){.enter{right:auto;left:50%;translate:-50% 22px;bottom:max(26px,env(safe-area-inset-bottom));white-space:nowrap}.there .enter{translate:-50% 0}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:.01s}.enter{transition-duration:.01s}}
-.ch.there .st{view-transition-name:piano}::view-transition-group(piano){animation-duration:.45s}
+.ch.there .st{view-transition-name:piano}::view-transition-group(piano),::view-transition-group(work){animation-duration:.45s}
 @media(max-width:900px){.tw.nar .cntw{margin-top:-92px}}
 @media(min-width:901px){.ch .tx [data-k=l4]{font-size:min(4.5vw,8vh)!important}}
+
+:is(.b7,.tw,.hv,.em,.mn).there .st{view-transition-name:work}
+.mn{--ib:#2857d8;--ii:#fff}@media(min-width:901px){.mn .enter{right:2vw}}

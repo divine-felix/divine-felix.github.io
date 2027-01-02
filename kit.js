@@ -1,10 +1,10 @@
-import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=13';import{busy}from'./film.js?v=13';export{cl,seg,L,io,out,out5,inn,back,bell,glide};
-export const $=(s,e=document)=>e.querySelector(s);let ART;export const setArt=a=>ART=a;
+import{cl,seg,L,io,out,out5,inn,back,bell,glide}from'./lib.js?v=14';import{busy}from'./film.js?v=14';export{cl,seg,L,io,out,out5,inn,back,bell,glide};
+export const $=(s,e=document)=>e.querySelector(s);const HERE=new URL('./',import.meta.url).href;let ART;export const setArt=a=>ART=a;
 export const el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h.trim();const e=t.content.firstChild;p?.append(e);return e};
 // Pictures come in sets, one set to a scene. A set is fetched together, decoded, and shown in one go.
 // Until then every picture is its own soft copy, so nothing is ever an empty box.
 const sets=[];let going=0;
-const one=(i,near,t=0)=>new Promise(ok=>{i.fetchPriority=near?'high':'low';const n=i.dataset.n;i.onerror=()=>t<4?setTimeout(()=>one(i,near,t+1).then(ok),500*2**t):ok();i.onload=()=>(i.decode?.()||Promise.resolve()).catch(()=>{}).then(ok);i.src=`${n[1]=='/'?'':'a/'}${n}.webp${t?'?r='+t:''}`});
+const one=(i,near,t=0)=>new Promise(ok=>{i.fetchPriority=near?'high':'low';const n=i.dataset.n;i.onerror=()=>t<4?setTimeout(()=>one(i,near,t+1).then(ok),500*2**t):ok();i.onload=()=>(i.decode?.()||Promise.resolve()).catch(()=>{}).then(ok);i.src=`${HERE}${n[1]=='/'?'':'a/'}${n}.webp${t?'?r='+t:''}`});
 const showSet=s=>{if(s.shown)return;s.shown=1;requestAnimationFrame(()=>{for(const i of s.im){i.classList.add('ok');if(ART[i.dataset.n][3])i.style.backgroundImage=''}})};
 const far=s=>{if(s.late&&getComputedStyle(s.im[0]).display=='none')return 60;const r=s.at.getBoundingClientRect(),h=innerHeight;return r.bottom<0?(-r.bottom/h)*1.5+.5:r.top>h?r.top/h-1:0};
 const get=s=>{s.on=1;going++;const late=setInterval(()=>{if(far(s)==0&&(s.seen=(s.seen||0)+1)>12){clearInterval(late);for(const i of s.im)if(!i.complete||!i.naturalWidth)i.addEventListener('load',()=>i.classList.add('ok'));s.shown||s.im.forEach(i=>i.complete&&i.naturalWidth&&i.classList.add('ok'))}},500);Promise.all(s.im.map(i=>one(i,far(s)<1))).then(()=>{clearInterval(late);going--;s.done=1;showSet(s);next()})};

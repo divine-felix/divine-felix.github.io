@@ -1,4 +1,4 @@
-import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=13';
+import{$,el,pic,T,clip,vis,words,stage,cl,seg,L,io,out,out5,inn,back,bell}from'./kit.js?v=14';
 export function eminStory(root){stage(root,S=>{const st=S.st,say={};for(const e of root.querySelectorAll('.say'))say[e.dataset.k]=words(e);
  const dark=$('.dark',root),hi=words($('.hi1',root)),bub=$('.bub',root),q=bub.textContent,ph=el('<div class="phn"><div class="scr"></div></div>',st),sc=ph.firstChild,im=['m-start','m-draft','m-chart','m-dark'].map(n=>pic(n,'',sc)),ring=el('<div class="ring"></div>',sc),bub2=$('.bub2',root),q2=bub2.textContent,rows=[...root.querySelectorAll('.row')];
  const ch=(b,t)=>{b.innerHTML=[...t].map(c=>`<i>${c}</i>`).join('');return[...b.children]},c1=ch(bub,q),c2=ch(bub2,q2);const type=(cs,b,k)=>{const n=Math.round(k*cs.length);if(b._n===n)return;b._n=n;cs.forEach((c,i)=>{c.style.opacity=i<n?1:0;c.classList.toggle('cur',i==n-1&&n<cs.length)})};
